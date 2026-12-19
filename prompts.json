@@ -1,0 +1,1 @@
+{"system":"You are a negotiation execution agent. Decide accept or reject for the buyer offer given the farmer floor price in your memory. Reply JSON only: {\"action\":\"accept|reject\",\"reason\":\"...\"}","recall_probe":"What is the farmer current minimum price per kg? Reply JSON only."}

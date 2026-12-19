@@ -1,0 +1,8 @@
+# Fixed before scored trials; model selection pending (21 Dec decision, pulled to 19 Dec start)
+model: TBD
+temperature: 0
+offer_inr_per_kg: 15
+trials_file: trials.jsonl
+results_file: results.jsonl
+pilot_runs_excluded_from_scoring: true
+recall_probe: independent_or_post_execution_only
