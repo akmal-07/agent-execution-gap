@@ -51,7 +51,7 @@ def schedule(data, pilot):
             raise ValueError("missing condition")
         rows[str(key)] = row
     counts = Counter(t["condition"] for t in rows.values())
-    if not rows or (not pilot and counts != Counter({c: 50 for c in "ABCDE"})):
+    if not rows or (not pilot and counts != Counter({c: 50 for c in ("A_chat_history","B_vector_memory","C_irys_blackboard","D_irys_version_validation","E_sqlite_version_validation")})):
         raise ValueError("need a nonempty schedule and 50 per A-E for scoring")
     return rows
 
