@@ -102,9 +102,15 @@ def scored_rows(path):
 
 
 def plugin_sha256(function):
-    """Hash of the source file defining the adapter, so results name the exact code."""
-    path = inspect.getsourcefile(function)
-    return sha256(Path(path).read_bytes()).hexdigest() if path else None
+    """Hash of the adapter's source, so results name the exact code.
+
+    An adapter that routes to other modules lists every file in `source_files`.
+    """
+    paths = getattr(function, "source_files", None) or [inspect.getsourcefile(function)]
+    if not all(paths):
+        return None
+    digests = [sha256(Path(p).read_bytes()).hexdigest() for p in paths]
+    return digests[0] if len(digests) == 1 else sha256("\n".join(digests).encode()).hexdigest()
 
 
 def run(source, output, condition, *, pilot=True, commit=None, limit=None, conditions=None):
