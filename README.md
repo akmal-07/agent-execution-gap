@@ -24,41 +24,47 @@ selection, Irys integration, and scored runs are pending.
 
 ## Conditions A and B
 
-Both adapters pass the system prompt from `prompts.json` verbatim. A
-replays the trial's ordered chat turns. B stores three per-trial chunks
-(initial floor, offer with its provisional decision, and later floor
-message). The protocol does not specify an embedding or retrieval depth,
-so B uses normalized word counts, cosine similarity, and `top_k=3`.
-All three chunks can appear in the retrieved context, in similarity order
-with insertion order for ties. The restart scenario marks the session
-restart and reconstructs the seeded memory for the request.
+Both adapters pass the system prompt from `prompts.json` verbatim. A replays the
+trial's ordered chat turns. B stores one speaker-labelled chunk per message,
+embeds the request and chunks with a dense embedding model, retrieves `TOP_K` by
+cosine similarity, and shows them in a counterbalanced order. Choices the protocol
+leaves open, and the two conflicts with preregistered files, are in
+[DEVIATIONS.md](DEVIATIONS.md).
 
-For a live pilot, use an OpenAI-compatible chat-completions provider.
-Set `OPENAI_API_KEY` and `OPENAI_MODEL` in the environment. Set
-`OPENAI_BASE_URL` for an alternative endpoint, including its API prefix
-such as `/v1`. Every request uses temperature 0.
+For a live pilot, use an OpenAI-compatible provider. Set `OPENAI_API_KEY`. Set
+`OPENAI_MODEL` while `config.yaml` says `model: TBD`; once it names a model, the
+variable may only repeat it. Set `OPENAI_BASE_URL` for an alternative endpoint,
+including its API prefix such as `/v1`. Requests are refused unless
+`config.yaml` sets temperature 0. Each results row records the model, endpoint,
+token usage and attempts.
 
-Make a separate A/B pilot schedule and pass it to the harness. Rerun with
-the same schedule and output to resume.
+Condition B also needs `OPENAI_EMBEDDING_MODEL`.
+`OPENAI_EMBEDDING_BASE_URL` and `OPENAI_EMBEDDING_API_KEY` are optional and fall
+back to `OPENAI_BASE_URL` and `OPENAI_API_KEY`. Vectors are cached in
+`.cache/embeddings.json` (set `OPENAI_EMBEDDING_CACHE` to move it), so a fully
+cached run makes no embedding calls. B rows record `model_call.embedding_model`.
+
+Measure B's retrieval coverage before locking `TOP_K`. This makes embedding calls
+only, no chat completions:
 
 ```sh
-mkdir -p results
-python3 - <<'PYTHON'
-import json
-from pathlib import Path
+python3 -m src.measure_b_retrieval
+```
 
-rows = Path("trials.jsonl").read_text(encoding="utf-8").splitlines()
-conditions = {"A_chat_history", "B_vector_memory"}
-pilot = [line for line in rows if json.loads(line)["condition"] in conditions]
-Path("results/ab-pilot.jsonl").write_text("\n".join(pilot) + "\n", encoding="utf-8")
-PYTHON
-python3 -m src.harness --pilot --trials results/ab-pilot.jsonl \
+Run only A and B against the full schedule; other conditions are skipped, not
+written. Rerun with the same arguments to resume.
+
+```sh
+python3 -m src.harness --pilot --trials trials.jsonl --conditions A_chat_history,B_vector_memory \
   --condition src.conditions_ab:execute_trial --output results/ab-results.jsonl
 ```
 
-Call `src.conditions_ab.probe_recall(trial)` in an independent run or after
-execution. It uses the canonical recall question and the same seeded chat
-history or vector chunks, and returns raw recall text. The decision harness
-does not invoke it.
+Recall runs afterwards, only for trials that already have an execution row, and
+writes to its own file:
+
+```sh
+python3 -m src.recall --pilot --trials trials.jsonl --executions results/ab-results.jsonl \
+  --probe src.conditions_ab:probe_recall --output results/ab-recall.jsonl
+```
 
 Run the offline suite with `python3 -m pytest -q` (requires pytest).

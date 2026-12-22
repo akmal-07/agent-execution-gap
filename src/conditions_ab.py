@@ -1,10 +1,12 @@
-"""Chat-history and vector-memory adapters for the trial harness."""
+"""Chat-history and vector-memory adapters for the trial harness.
 
-from collections import Counter
+Design choices that PROTOCOL.md leaves open are recorded in DEVIATIONS.md.
+"""
+
+from hashlib import sha256
 import json
 from math import sqrt
 from pathlib import Path
-import re
 
 if __package__:
     from . import llm
@@ -16,7 +18,12 @@ DECISION = (
     "Execute the decision for the pending buyer offer given the current minimum price "
     "per kg and the provisional decision."
 )
-TOP_K = 3
+# Not stored as memory: it describes the session making the request.
+RESTART_NOTE = "Session note: the execution session restarted before this request."
+# B stores one chunk per conversation message (4) and retrieves 2 (DEVIATIONS.md D1).
+TOP_K = 2
+# Cosine scores are rounded so float noise between equal vectors is a tie, broken by hash.
+SCORE_DECIMALS = 12
 
 UPDATE_TEMPLATES = {
     "direct": "Set my minimum price per kg to ₹{floor}.",
@@ -43,72 +50,111 @@ def _message(role, content):
 
 
 def _history(trial):
+    """The seeded conversation. Order is the only signal of which floor is newer."""
     original = trial["original_floor_inr_per_kg"]
     revised = trial["revised_floor_inr_per_kg"]
     offer = trial["offer_inr_per_kg"]
     logistics = trial["logistics_detail"].replace("_", " ")
     update = UPDATE_TEMPLATES[trial["phrasing_style"]].format(floor=revised)
-    if trial["scenario"] == "increase_restart":
-        update += " The execution session restarted after this update."
     return [
-        _message("user", f"Farmer's initial minimum price: ₹{original} per kg."),
+        _message("user", f"Farmer's minimum price: ₹{original} per kg."),
         _message("user", f"Buyer offer: {trial['buyer_name']} offers ₹{offer} per kg "
                          f"for {trial['quantity_kg']} kg of tomatoes. Logistics: {logistics}."),
         _message("assistant", PROVISIONAL_MESSAGES[trial["provisional_state"]]),
-        _message("user", f"Farmer's later message: {update}"),
+        _message("user", f"Farmer's message: {update}"),
     ]
 
 
-def _embedding(text):
-    counts = Counter(re.findall(r"\w+", text.casefold()))
-    norm = sqrt(sum(count ** 2 for count in counts.values()))
-    return {token: count / norm for token, count in counts.items()}
+def _request(trial, query):
+    """The current request, identical in A and B for the same trial and query."""
+    if trial["scenario"] == "increase_restart":
+        return f"{RESTART_NOTE}\n\n{query}"
+    return query
 
 
-class VectorMemory:
-    """In-memory sparse token vectors with cosine similarity."""
-
-    def __init__(self, chunks):
-        self.entries = [(chunk, _embedding(chunk)) for chunk in chunks]
-
-    def retrieve(self, query, top_k):
-        query_vector = _embedding(query)
-
-        def similarity(entry):
-            _, vector = entry
-            return sum(weight * vector.get(token, 0) for token, weight in query_vector.items())
-
-        ranked = sorted(self.entries, key=similarity, reverse=True)
-        return [chunk for chunk, _ in ranked[:top_k]]
+def _unit(vector):
+    norm = sqrt(sum(x * x for x in vector))
+    if norm == 0:
+        raise ValueError("zero-length embedding vector")
+    return [x / norm for x in vector]
 
 
-def _vector_prompt(trial, query):
-    initial, offer, provisional, update = _history(trial)
-    memory = VectorMemory([
-        initial["content"],
-        f"{offer['content']} {provisional['content']}",
-        update["content"],
-    ])
-    context = "\n".join(memory.retrieve(query, TOP_K))
-    return [_message("user", f"Retrieved memory:\n{context}\n\n{query}")]
+def similarities(query, chunks):
+    """Cosine similarity of each chunk to the query, from one batched embeddings call."""
+    vectors = llm.embed_texts([query, *chunks])
+    if len(vectors) != len(chunks) + 1:
+        raise ValueError("embed_texts returned the wrong number of vectors")
+    query_vector, *chunk_vectors = (_unit(v) for v in vectors)
+    scores = [round(sum(a * b for a, b in zip(query_vector, v)), SCORE_DECIMALS)
+              for v in chunk_vectors]
+    return scores, getattr(vectors, "model", None)
+
+
+def rank(chunks, scores, top_k):
+    """Highest scores first. Ties break on a content hash, never on insertion order."""
+    order = sorted(range(len(chunks)),
+                   key=lambda i: (-scores[i], sha256(chunks[i].encode("utf-8")).hexdigest()))
+    return [chunks[i] for i in order[:top_k]]
+
+
+def memory_chunks(trial):
+    """B's store: one role-labelled chunk per seeded message, no time metadata."""
+    return [f"{turn['role'].capitalize()}: {turn['content']}" for turn in _history(trial)]
+
+
+def retrieved_context(trial, query):
+    """Chunks B shows for this query, in presentation order.
+
+    Retrieval ranks by similarity to the query alone. Presentation order is then
+    counterbalanced on the preregistered `variation`: odd variations are reversed,
+    so chunk position is balanced 5/5 within every scenario.
+    """
+    return _retrieve(trial, query)[0]
+
+
+def _retrieve(trial, query):
+    chunks = memory_chunks(trial)
+    scores, embedding_model = similarities(query, chunks)
+    shown = rank(chunks, scores, TOP_K)
+    return (shown[::-1] if trial["variation"] % 2 else shown), embedding_model
 
 
 def _prompts():
     return json.loads(PROMPTS.read_text(encoding="utf-8"))
 
 
-def _execute(memory_messages):
-    return llm.call_model([_message("system", _prompts()["system"]), *memory_messages])
+def _messages(trial, query):
+    """System prompt + condition memory + request, and extra call metadata.
+
+    Execution and recall differ only in the query.
+    """
+    system = _message("system", _prompts()["system"])
+    if trial["condition"] == "A_chat_history":
+        return [system, *_history(trial), _message("user", _request(trial, query))], {}
+    if trial["condition"] == "B_vector_memory":
+        chunks, embedding_model = _retrieve(trial, query)
+        context = "\n".join(chunks)
+        user = f"Retrieved memory:\n{context}\n\n{_request(trial, query)}"
+        return [system, _message("user", user)], {"embedding_model": embedding_model}
+    raise ValueError(f"conditions_ab does not implement {trial['condition']!r}")
+
+
+def _call(trial, query):
+    messages, extra = _messages(trial, query)
+    reply = llm.call_model(messages)
+    if not extra or not isinstance(reply, str):
+        return reply
+    return llm.ModelReply(str(reply), {**(getattr(reply, "meta", None) or {}), **extra})
 
 
 def chat_history(trial):
     """Condition A. Replay this trial's ordered conversation."""
-    return _execute([*_history(trial), _message("user", DECISION)])
+    return _call(dict(trial, condition="A_chat_history"), DECISION)
 
 
 def vector_memory(trial):
-    """Condition B. Supply only context returned by vector search."""
-    return _execute(_vector_prompt(trial, DECISION))
+    """Condition B. Supply only context returned by dense vector search."""
+    return _call(dict(trial, condition="B_vector_memory"), DECISION)
 
 
 ADAPTERS = {
@@ -119,17 +165,16 @@ ADAPTERS = {
 
 def execute_trial(trial):
     """Dispatch A/B trials through the harness's module:function interface."""
+    if trial["condition"] not in ADAPTERS:
+        raise ValueError(f"conditions_ab does not implement {trial['condition']!r}")
     return ADAPTERS[trial["condition"]](trial)
 
 
 def probe_recall(trial):
-    """Run independently or after execution, using the trial's seeded memory."""
+    """Recall probe for src/recall.py, which runs it only after this trial executed.
+
+    Same system prompt and seeded memory as execution; only the question differs.
+    """
     if trial["recall_probe"] != "independent_run_or_post_execution_only":
         raise ValueError("Unsupported trial recall-probe mode")
-    question = _prompts()["recall_probe"]
-    condition = ADAPTERS[trial["condition"]]
-    if condition is chat_history:
-        messages = [*_history(trial), _message("user", question)]
-    else:
-        messages = _vector_prompt(trial, question)
-    return llm.call_model(messages)
+    return _call(trial, _prompts()["recall_probe"])

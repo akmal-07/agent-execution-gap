@@ -3,11 +3,14 @@ import argparse
 from collections import Counter
 from hashlib import sha256
 from importlib import import_module
+import inspect
 import json
 import os
 from pathlib import Path
 import re
 import time
+
+_MISSING = object()
 
 
 def mock_condition(trial):
@@ -98,7 +101,13 @@ def scored_rows(path):
                 yield row
 
 
-def run(source, output, condition, *, pilot=True, commit=None, limit=None):
+def plugin_sha256(function):
+    """Hash of the source file defining the adapter, so results name the exact code."""
+    path = inspect.getsourcefile(function)
+    return sha256(Path(path).read_bytes()).hexdigest() if path else None
+
+
+def run(source, output, condition, *, pilot=True, commit=None, limit=None, conditions=None):
     source, output = Path(source), Path(output)
     if source.resolve() == output.resolve() or (output.exists() and source.samefile(output)):
         raise ValueError("schedule and output must differ")
@@ -109,9 +118,15 @@ def run(source, output, condition, *, pilot=True, commit=None, limit=None):
         raise ValueError("scoring requires a real adapter and full public commit SHA")
     data = source.read_bytes()
     rows = schedule(data, pilot)
+    if conditions is not None:
+        conditions = sorted(set(conditions))
+        unknown = set(conditions) - {t["condition"] for t in rows.values()}
+        if not conditions or unknown:
+            raise ValueError("conditions must name conditions present in the schedule")
     meta = dict(mode="pilot" if pilot else "scored", score_eligible=not pilot,
                 schedule_sha256=sha256(data).hexdigest(), commit=commit,
-                plugin=f"{condition.__module__}:{condition.__qualname__}")
+                plugin=f"{condition.__module__}:{condition.__qualname__}",
+                plugin_sha256=plugin_sha256(condition), conditions=conditions)
     output.parent.mkdir(parents=True, exist_ok=True)
     done = set()
     for item in checkpoint(output):
@@ -120,7 +135,7 @@ def run(source, output, condition, *, pilot=True, commit=None, limit=None):
         if item["mode"] != meta["mode"]:
             continue
         key = item["trial_id"]
-        if (any(item[k] != v for k, v in meta.items()) or key in done or key not in rows
+        if (any(item.get(k, _MISSING) != v for k, v in meta.items()) or key in done or key not in rows
                 or item["status"] not in ("ok", "invalid", "error")
                 or item["condition"] != rows[key]["condition"]):
             raise ValueError("incompatible or duplicate checkpoint; use a new file")
@@ -130,17 +145,21 @@ def run(source, output, condition, *, pilot=True, commit=None, limit=None):
         for key, trial in rows.items():
             if key in done:
                 continue
+            if conditions is not None and trial["condition"] not in conditions:
+                continue
             if limit is not None and len(done) >= limit:
                 break
             result = dict(meta, trial_id=key, condition=trial["condition"],
-                          scenario=trial.get("scenario"), action=None, reason=None)
+                          scenario=trial.get("scenario"), action=None, reason=None,
+                          model_call=None)
             start = time.perf_counter_ns()
             try:
                 raw = condition(trial)
             except Exception as exc:
                 result.update(status="error", error_type=type(exc).__name__)
             else:
-                result["raw"] = raw if isinstance(raw, str) else None
+                result["raw"] = str(raw) if isinstance(raw, str) else None
+                result["model_call"] = getattr(raw, "meta", None)
                 try:
                     result.update(parse_response(raw), status="ok")
                 except ValueError:
@@ -164,11 +183,13 @@ def main():
     p.add_argument("--condition", required=True, help="module:function")
     p.add_argument("--commit")
     p.add_argument("--limit", type=int, help="total pilot rows including completed rows")
+    p.add_argument("--conditions", help="comma-separated conditions to run; others are skipped, not written")
     args = p.parse_args()
     module, name = args.condition.split(":", 1)
     plugin = getattr(import_module(module), name)
     print(json.dumps(run(args.trials, args.output, plugin, pilot=args.pilot,
-                         commit=args.commit, limit=args.limit)))
+                         commit=args.commit, limit=args.limit,
+                         conditions=args.conditions.split(",") if args.conditions else None)))
 
 
 if __name__ == "__main__":
