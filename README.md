@@ -19,8 +19,8 @@ See PROTOCOL.md. No results claimed yet; preregistration commit precedes
 any scored trial.
 
 ## Status
-The trial harness, validator, and Conditions A/B are implemented. Model
-selection, Irys integration, and scored runs are pending.
+The trial harness, validator, and Conditions A–E are implemented. Model
+selection and scored runs are pending.
 
 ## Conditions A and B
 
@@ -66,5 +66,37 @@ writes to its own file:
 python3 -m src.recall --pilot --trials trials.jsonl --executions results/ab-results.jsonl \
   --probe src.conditions_ab:probe_recall --output results/ab-recall.jsonl
 ```
+
+## Conditions C, D and E
+
+All three write the same typed records (floor, offer, provisional decision, revised
+floor), read them back, and show the model the same text. D and E add a version check
+that tells the model when its provisional decision is stale. The model still decides.
+See DEVIATIONS.md D9–D14.
+
+C and D use the Irys [Blackboard MCP server](https://github.com/dl1683/irys-stateful-swarms/tree/master/packages/blackboard-mcp),
+a local Node.js (18+) process with no key or account. Install it outside this
+repository and pin the version:
+
+```sh
+npm install --prefix ~/blackboard-mcp @iqidis/blackboard-mcp@0.2.4
+export IRYS_BLACKBOARD_COMMAND="node $HOME/blackboard-mcp/node_modules/@iqidis/blackboard-mcp/dist/index.js"
+export IRYS_BLACKBOARD_DIR="$PWD/results/irys"
+```
+
+Both variables are required for C and D. E needs none; set `SQLITE_STATE_DIR` to keep
+its database files, which are otherwise temporary.
+
+## Running all five conditions
+
+```sh
+python3 -m src.harness --pilot --trials trials.jsonl \
+  --condition src.conditions:execute_trial --output results/pilot.jsonl
+python3 -m src.recall --pilot --trials trials.jsonl --executions results/pilot.jsonl \
+  --probe src.conditions:probe_recall --output results/pilot-recall.jsonl
+```
+
+Add `--conditions C_irys_blackboard,D_irys_version_validation` to the first command to
+run a subset.
 
 Run the offline suite with `python3 -m pytest -q` (requires pytest).

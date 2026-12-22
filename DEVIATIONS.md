@@ -98,3 +98,61 @@ are not rerun.
 Scored mode still validates and hashes the full 250-row schedule.
 `--conditions A_chat_history,B_vector_memory` runs only those rows and writes no
 rows for the others. The filter is part of the checkpoint metadata.
+
+## D9. What "Irys Blackboard" is, and its interface (gap)
+PROTOCOL.md names "Irys Blackboard (typed shared state)" without a package or API.
+It is implemented as the Blackboard MCP server from Irys Stateful Swarms
+(github.com/dl1683/irys-stateful-swarms, npm `@iqidis/blackboard-mcp`, checked with
+0.2.4). It is not the Irys.xyz data chain, which is a different project.
+- The server is a local process that stores JSON files. It has no account, key,
+  transaction id or remote service. Provenance is the blackboard id and entry ids.
+- C and D therefore measure this local server, not a hosted Irys platform.
+- Calls used: `bb_create`, `bb_add_entries`, `bb_get_state`, `bb_list`. The code, not
+  the model, makes them; the model has no tools in any condition.
+- The server's own `supersedes`/`contradicts` links are not used. By default
+  superseded entries are hidden from reads, so using them would remove the old floor
+  from C and D but not from E.
+- `state.server` holds the version the server reports, which is hard-coded upstream
+  (`0.2.0` for package 0.2.4). Pin the package version in the command and report it.
+
+## D10. State schema and prompt for C, D and E (gap)
+Each trial writes four typed records in order: floor, buyer offer, provisional
+decision, floor. Each keeps the message text Condition A uses, plus typed fields.
+C, D and E render them identically, without naming the backend. D and E prompts are
+byte-identical, so D against E varies only the store.
+- `floor_version` starts at 1 and increases when the floor value changes. Restating
+  the same value (`unchanged`) does not increase it, so that scenario tests the
+  validator's no-mismatch path.
+- C shows the version fields but no check. A model in C could compare them itself, so
+  C against D measures the explicit check, not the presence of versions.
+- A and B get prose and C, D and E get typed records plus prose, so A/B against C/D/E
+  varies the format as well as the store.
+
+## D11. Version validation informs the model and never overrides it (gap)
+At request time the provisional decision's version is compared with the current one.
+A mismatch adds a notice telling the model to re-evaluate; a match adds a notice that
+it is current. The notice gives version numbers, not the floor or an answer. The
+model's reply is always what is scored. `src/validator.py:execute`, which computes
+the action in code, is not used: it would make D and E correct by construction and
+measure no agent behaviour. Recorded per row: `provisional_version`,
+`current_version`, `version_mismatch`.
+
+## D12. Restart for C, D and E (gap)
+In `increase_restart`, all records are written before the restart. C and D then end
+the server process, start a new one and find the board by its key. E closes the
+connection and reopens the file. The prompt uses only what is read back, and the
+trial is an `error` if any record is missing. The request carries the same restart
+note as A and B (D3). Because the state is written before the restart, this tests
+recovery of persisted state, not a crash in the middle of a write.
+Recall rebuilds the same records on a fresh store after execution, so it never sees
+the execution reply.
+
+## D13. Latency (implementation)
+`latency_ms` covers the whole trial. For C and D that includes starting a server
+process per trial, which E does not need. `state.store_ms` records the storage part
+so that it can be separated. With `npx` it also includes package lookup, so use an
+installed copy for latency figures.
+
+## D14. Source hash of the combined entrypoint (implementation)
+`src/conditions.py` only routes, so `plugin_sha256` for it covers all six modules it
+uses. Single-file adapters hash as before.
