@@ -99,4 +99,19 @@ python3 -m src.recall --pilot --trials trials.jsonl --executions results/pilot.j
 Add `--conditions C_irys_blackboard,D_irys_version_validation` to the first command to
 run a subset.
 
+## Scoring
+
+One command computes every metric in `metrics.md` from a finished scored run:
+
+```sh
+python3 -m src.analyze --trials trials.jsonl --executions results/scored.jsonl \
+  --recall results/scored-recall.jsonl --out-dir results/analysis
+```
+
+It writes `summary.json` and `report.md`. It refuses pilot rows, mismatched schedules,
+commits or adapter hashes, duplicates, and results that do not match their raw reply.
+Missing, invalid and error rows stay in the denominators. Add
+`--input-cost X --output-cost Y` (price per million tokens) for costs. `--allow-pilot`
+analyses pilot files and labels the output as unscored. See DEVIATIONS.md D15–D17.
+
 Run the offline suite with `python3 -m pytest -q` (requires pytest).

@@ -156,3 +156,37 @@ installed copy for latency figures.
 ## D14. Source hash of the combined entrypoint (implementation)
 `src/conditions.py` only routes, so `plugin_sha256` for it covers all six modules it
 uses. Single-file adapters hash as before.
+
+## D15. Metric definitions used by the scorer (gap)
+`src/analyze.py` implements metrics.md. Where it leaves a choice:
+- Denominators: all scheduled trials in the metric's scenarios. `invalid`, `error` and
+  missing rows stay in the denominator, are never counted as an accept or a reject,
+  and are also reported on their own. metrics.md does not define this.
+- Correction propagation ("share of agents acting on revised floor"): the action is
+  the correct one for the revised floor, over all trials. In `exact_boundary` and
+  `unchanged` the provisional action is already correct, so those trials cannot show
+  that a correction was used. Reversal accuracy, an added metric, is the same measure
+  over `price_increase`, `increase_restart` and `price_decrease` only.
+- Missed transaction value: offer × quantity for each stale reject.
+- Recall-vs-execution gap: recall accuracy minus execution accuracy over the same
+  trials, plus the joint counts. A correct recall with no usable action is counted
+  separately from one with a wrong action.
+- Latency covers trials that returned a reply. Cost uses recorded chat token usage and
+  prices given on the command line. Condition B's embedding usage is not recorded, so
+  its cost is understated.
+
+## D16. Two preregistered metrics are identical (conflict within metrics.md)
+Stale rejection (line 6, reject when accept was correct) and false rejection (line 8,
+reject in the exact-boundary, unchanged and decrease scenarios) select the same trials,
+because those are exactly the scenarios where accept is correct. Both are reported as
+written and are always equal; they are not independent evidence. Only
+`price_decrease` starts from a provisional rejection, so its row is the one that shows
+a stale rejection in the sense of PROTOCOL.md line 14.
+
+## D17. Intervals and tests were not preregistered (addition)
+metrics.md specifies no uncertainty or significance method. The scorer adds Wilson 95%
+intervals, exact McNemar tests of recall against execution within each group, and
+exact McNemar tests between all condition pairs matched on scenario and variation, with
+Holm adjustment over those pairs. The within-group tests are not adjusted. The variations
+are controlled cases rather than independent samples (PROTOCOL.md line 28), so these are
+descriptive.
