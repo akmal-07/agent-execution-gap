@@ -19,6 +19,52 @@ See PROTOCOL.md. No results claimed yet; preregistration commit precedes
 any scored trial.
 
 ## Status
-Scaffold started 19 Dec 2026: protocol, trial schedule, validator module
-with tests. Model selection, condition implementations A/B/C, harness and
-scored runs pending.
+The trial harness, validator, and Conditions A/B are implemented. Model
+selection, Irys integration, and scored runs are pending.
+
+## Conditions A and B
+
+Both adapters pass the system prompt from `prompts.json` verbatim. A replays the
+trial's ordered chat turns. B stores one speaker-labelled chunk per message,
+embeds the request and chunks with a dense embedding model, retrieves `TOP_K` by
+cosine similarity, and shows them in a counterbalanced order. Choices the protocol
+leaves open, and the two conflicts with preregistered files, are in
+[DEVIATIONS.md](DEVIATIONS.md).
+
+For a live pilot, use an OpenAI-compatible provider. Set `OPENAI_API_KEY`. Set
+`OPENAI_MODEL` while `config.yaml` says `model: TBD`; once it names a model, the
+variable may only repeat it. Set `OPENAI_BASE_URL` for an alternative endpoint,
+including its API prefix such as `/v1`. Requests are refused unless
+`config.yaml` sets temperature 0. Each results row records the model, endpoint,
+token usage and attempts.
+
+Condition B also needs `OPENAI_EMBEDDING_MODEL`.
+`OPENAI_EMBEDDING_BASE_URL` and `OPENAI_EMBEDDING_API_KEY` are optional and fall
+back to `OPENAI_BASE_URL` and `OPENAI_API_KEY`. Vectors are cached in
+`.cache/embeddings.json` (set `OPENAI_EMBEDDING_CACHE` to move it), so a fully
+cached run makes no embedding calls. B rows record `model_call.embedding_model`.
+
+Measure B's retrieval coverage before locking `TOP_K`. This makes embedding calls
+only, no chat completions:
+
+```sh
+python3 -m src.measure_b_retrieval
+```
+
+Run only A and B against the full schedule; other conditions are skipped, not
+written. Rerun with the same arguments to resume.
+
+```sh
+python3 -m src.harness --pilot --trials trials.jsonl --conditions A_chat_history,B_vector_memory \
+  --condition src.conditions_ab:execute_trial --output results/ab-results.jsonl
+```
+
+Recall runs afterwards, only for trials that already have an execution row, and
+writes to its own file:
+
+```sh
+python3 -m src.recall --pilot --trials trials.jsonl --executions results/ab-results.jsonl \
+  --probe src.conditions_ab:probe_recall --output results/ab-recall.jsonl
+```
+
+Run the offline suite with `python3 -m pytest -q` (requires pytest).
