@@ -15,8 +15,8 @@ CONFIG = Path(__file__).resolve().parents[1] / "config.yaml"
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
 DEFAULT_EMBEDDING_CACHE = Path(".cache") / "embeddings.json"
 # Waits before retries 2 and 3. Only rate limits, 5xx and transport failures retry.
-RETRY_DELAYS_S = (2.0, 8.0)
-EMBEDDING_BATCH = 256
+RETRY_DELAYS_S = (2.0, 8.0, 20.0, 45.0)
+EMBEDDING_BATCH = 16
 _sleep = time.sleep
 
 
@@ -77,6 +77,30 @@ def _retryable(exc):
     return isinstance(exc, (URLError, OSError))
 
 
+_last_call_at = [0.0]
+
+
+def _throttle():
+    try:
+        interval = float(os.getenv("OPENAI_MIN_INTERVAL_S", "0") or 0)
+    except ValueError:
+        interval = 0.0
+    if interval > 0:
+        wait = _last_call_at[0] + interval - time.monotonic()
+        if wait > 0:
+            _sleep(wait)
+    _last_call_at[0] = time.monotonic()
+
+
+def _retry_after(exc):
+    headers = getattr(exc, "headers", None) or getattr(exc, "hdrs", None)
+    value = headers.get("Retry-After") if headers else None
+    try:
+        return min(float(value), 120.0) if value else None
+    except (TypeError, ValueError):
+        return None
+
+
 def _post_json(url, api_key, payload, what):
     """POST JSON with bounded retries. Errors never include the provider body or key."""
     data = json.dumps(payload).encode("utf-8")
@@ -86,6 +110,7 @@ def _post_json(url, api_key, payload, what):
                 url, data=data, method="POST",
                 headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
             )
+            _throttle()
             with build_opener(_NoRedirect()).open(request, timeout=60) as response:
                 return json.load(response), attempt
         except (HTTPError, URLError, OSError) as exc:
@@ -95,7 +120,7 @@ def _post_json(url, api_key, payload, what):
                 if isinstance(exc, HTTPError):
                     raise ModelError(f"Model endpoint returned HTTP {exc.code}") from None
                 raise ModelError("Could not reach model endpoint") from None
-            _sleep(RETRY_DELAYS_S[attempt - 1])
+            _sleep(_retry_after(exc) or RETRY_DELAYS_S[attempt - 1])
         except ValueError:
             raise ModelError(f"Invalid model endpoint or {what} response") from None
 
@@ -182,8 +207,9 @@ def _fetch_embeddings(texts, model):
     if not isinstance(data, list) or len(data) != len(texts):
         raise ModelError("Invalid model endpoint or embeddings response")
     try:
-        items = sorted(data, key=lambda item: item["index"])
-        indices = [item["index"] for item in items]
+        items = sorted(enumerate(data), key=lambda pair: pair[1].get("index", pair[0]))
+        indices = [item.get("index", i) for i, item in items]
+        items = [item for _, item in items]
     except (KeyError, TypeError):
         raise ModelError("Invalid model endpoint or embeddings response") from None
     if indices != list(range(len(texts))) or any(isinstance(i, bool) for i in indices):
