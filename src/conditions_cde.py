@@ -111,7 +111,7 @@ def load_state(trial):
     return records, provenance
 
 
-def _call(trial, query):
+def _call(trial, query, system_prompt=None):
     if trial["condition"] not in (C, D, E):
         raise ValueError(f"conditions_cde does not implement {trial['condition']!r}")
     records, provenance = load_state(trial)
@@ -124,7 +124,7 @@ def _call(trial, query):
         extra.update(check)
     parts.append(conditions_ab._request(trial, query))
     reply = llm.call_model([
-        conditions_ab._message("system", conditions_ab._prompts()["system"]),
+        conditions_ab._message("system", system_prompt or conditions_ab._prompts()["system"]),
         conditions_ab._message("user", "\n\n".join(parts)),
     ])
     if not isinstance(reply, str):
@@ -137,7 +137,7 @@ def execute_trial(trial):
 
 
 def probe_recall(trial):
-    """Same state and system prompt as execution, on a fresh store; only the query differs."""
+    """Same state as execution, on a fresh store; neutral recall system prompt (D4)."""
     if trial["recall_probe"] != "independent_run_or_post_execution_only":
         raise ValueError("Unsupported trial recall-probe mode")
-    return _call(trial, conditions_ab._prompts()["recall_probe"])
+    return _call(trial, conditions_ab._prompts()["recall_probe"], conditions_ab.RECALL_SYSTEM)

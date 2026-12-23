@@ -24,10 +24,21 @@ def unique_object(pairs):
     return obj
 
 
+def strip_fences(raw):
+    """Remove one outer markdown code fence, if present. Raw text is stored verbatim."""
+    text = raw.strip()
+    if text.startswith("```") and text.endswith("```") and len(text) > 6:
+        inner = text[3:-3].strip()
+        if inner.lower().startswith("json"):
+            inner = inner[4:].strip()
+        return inner
+    return text
+
+
 def parse_response(raw):
     if not isinstance(raw, str):
         raise ValueError("expected raw text")
-    obj = json.loads(raw, object_pairs_hook=unique_object)
+    obj = json.loads(strip_fences(raw), object_pairs_hook=unique_object)
     if not isinstance(obj, dict) or set(obj) != {"action", "reason"}:
         raise ValueError("expected action and reason")
     if not all(isinstance(v, str) and v.strip() for v in obj.values()):

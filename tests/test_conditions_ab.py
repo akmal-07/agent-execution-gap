@@ -142,10 +142,10 @@ def test_b_chunks_are_role_labelled_messages():
 
 
 def test_top_k_follows_the_recorded_decision_rule():
-    # DEVIATIONS.md D1: config.yaml's top_k if it sets one, otherwise 2.
+    # DEVIATIONS.md D1a: frozen rule on live dense coverage locked TOP_K=3.
     config = (ROOT / "config.yaml").read_text(encoding="utf-8")
     match = re.search(r"^top_k:[ \t]*(\d+)", config, re.M)
-    assert conditions_ab.TOP_K == (int(match[1]) if match else 2)
+    assert conditions_ab.TOP_K == (int(match[1]) if match else 3)
     assert conditions_ab.TOP_K < len(conditions_ab.memory_chunks(ROWS[50]))
 
 
@@ -269,12 +269,13 @@ def test_recall_matches_execution_except_for_the_question(index, calls):
     assert conditions_ab.execute_trial(trial) == RAW
     assert conditions_ab.probe_recall(trial) == RAW
     execution, probe = calls
-    assert execution[0] == probe[0] == {"role": "system", "content": SYSTEM}
+    assert execution[0] == {"role": "system", "content": SYSTEM}
+    assert probe[0] == {"role": "system", "content": conditions_ab.RECALL_SYSTEM}
     assert QUESTION not in json.dumps(execution)
     assert conditions_ab.DECISION not in json.dumps(probe)
     assert probe[-1]["content"].endswith(QUESTION)
     if trial["condition"] == A:
-        assert execution[:-1] == probe[:-1]
+        assert execution[1:-1] == probe[1:-1]
         assert execution[-1]["content"].replace(conditions_ab.DECISION, QUESTION) == probe[-1]["content"]
     else:
         assert probe[-1]["content"] == (
@@ -371,7 +372,7 @@ def test_parse_recall_accepts_one_number(raw, value):
 
 @pytest.mark.parametrize("raw", [
     "16", '{"price": "16"}', '{"old": 14, "new": 16}', '{"price": true}', '[16]',
-    '{"action":"reject","reason":"floor is 16"}', '{"p": 16, "p": 14}', "```json\n{\"p\":16}\n```",
+    '{"action":"reject","reason":"floor is 16"}', '{"p": 16, "p": 14}',
 ])
 def test_parse_recall_is_strict(raw):
     with pytest.raises(ValueError):
@@ -430,7 +431,7 @@ def test_coverage_script_uses_embeddings_only(monkeypatch, capsys, embeds):
     monkeypatch.setattr(sys, "argv", ["measure", "--trials", str(ROOT / "trials.jsonl")])
     measure_b_retrieval.main()
     out = capsys.readouterr().out
-    assert "Embedding model: `fake-embed`; 50 B trials; TOP_K in use: 2" in out
+    assert "Embedding model: `fake-embed`; 50 B trials; TOP_K in use: 3" in out
     assert "| query | k=1 | k=2 | k=3 |" in out
     # The first batch prefetches every distinct text once.
     assert len(embeds[0]) == len(set(embeds[0]))
@@ -562,18 +563,18 @@ def test_wrapper_retries_rate_limits_and_server_errors(model_env, monkeypatch):
     opener = Opener([HTTPError("u", 429, "slow down", {}, None), URLError("reset"), reply()])
     monkeypatch.setattr(llm, "build_opener", lambda handler: opener)
     assert llm.call_model([]).meta["attempts"] == 3
-    assert sleeps == list(llm.RETRY_DELAYS_S)
+    assert sleeps == list(llm.RETRY_DELAYS_S[:2])
 
 
 def test_wrapper_gives_up_after_bounded_retries(model_env, monkeypatch):
     _, sleeps = model_env
     monkeypatch.setenv("OPENAI_API_KEY", "test-placeholder")
     monkeypatch.setenv("OPENAI_MODEL", "test-model")
-    opener = Opener([HTTPError("u", 503, "down", {}, None) for _ in range(3)])
+    opener = Opener([HTTPError("u", 503, "down", {}, None) for _ in range(5)])
     monkeypatch.setattr(llm, "build_opener", lambda handler: opener)
     with pytest.raises(llm.ModelError, match="^Model endpoint returned HTTP 503$"):
         llm.call_model([])
-    assert len(opener.requests) == 3 and len(sleeps) == 2
+    assert len(opener.requests) == 5 and len(sleeps) == 4
 
 
 def test_wrapper_reports_http_error_without_provider_body_or_retry(model_env, monkeypatch):
@@ -651,7 +652,6 @@ def test_embed_sorts_by_index(embed_env, monkeypatch):
     embedding_reply([1.0, 0.0], [1.0]),
     {"data": [{"index": 0, "embedding": [1.0]}, {"index": 0, "embedding": [1.0]}]},
     {"data": [{"index": 1, "embedding": [1.0]}, {"index": 2, "embedding": [1.0]}]},
-    {"data": [{"embedding": [1.0]}, {"embedding": [1.0]}]},
     {"data": [{"index": 0, "embedding": [1.0]}]},
     {"error": "no data"},
     [1, 2],
@@ -668,11 +668,11 @@ def test_embed_retries_then_fails_cleanly(embed_env, monkeypatch):
     install(monkeypatch, Opener([HTTPError("u", 429, "slow", {}, None), URLError("reset"),
                                  embedding_reply([1.0])]))
     assert REAL_EMBED(["a"]) == [[1.0]]
-    assert sleeps == list(llm.RETRY_DELAYS_S)
-    opener = install(monkeypatch, Opener([HTTPError("u", 503, "secret body", {}, None)] * 3))
+    assert sleeps == list(llm.RETRY_DELAYS_S[:2])
+    opener = install(monkeypatch, Opener([HTTPError("u", 503, "secret body", {}, None)] * 5))
     with pytest.raises(llm.ModelError, match="^Model endpoint returned HTTP 503$"):
         REAL_EMBED(["b"])
-    assert len(opener.requests) == 3
+    assert len(opener.requests) == 5
 
 
 def test_embed_cache_hits_need_no_http_and_misses_are_merged_in_order(embed_env, monkeypatch, tmp_path):
@@ -723,3 +723,25 @@ def test_embed_batches_large_miss_sets(embed_env, monkeypatch):
 
 def test_repo_cache_untouched():
     assert not (ROOT / ".cache").exists()
+
+
+def test_fenced_json_parses_in_harness_and_recall():
+    fenced = '```json\n{"action":"reject","reason":"floor"}\n```'
+    assert harness.parse_response(fenced)["action"] == "REJECT"
+    assert recall.parse_recall('```json\n{"floor_inr_per_kg": 16}\n```') == 16.0
+
+
+def test_embed_accepts_missing_index(embed_env, monkeypatch):
+    install(monkeypatch, Opener([{"data": [{"embedding": [1.0, 0.0]},
+                                           {"embedding": [0.0, 1.0]}]}]))
+    assert REAL_EMBED(["a", "b"]) == [[1.0, 0.0], [0.0, 1.0]]
+
+
+def test_retry_after_header_is_honoured(model_env, monkeypatch):
+    _, sleeps = model_env
+    monkeypatch.setenv("OPENAI_API_KEY", "test-placeholder")
+    monkeypatch.setenv("OPENAI_MODEL", "test-model")
+    opener = Opener([HTTPError("u", 429, "slow", {"Retry-After": "7"}, None), reply()])
+    monkeypatch.setattr(llm, "build_opener", lambda handler: opener)
+    assert llm.call_model([]).meta["attempts"] == 2
+    assert sleeps == [7.0]

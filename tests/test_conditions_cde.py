@@ -372,7 +372,7 @@ def test_recall_differs_from_execution_only_in_the_question(calls):
         conditions.execute_trial(trial)
         conditions.probe_recall(trial)
         execution, probe = calls
-        assert probe[0] == execution[0]
+        assert probe[0] == {"role": "system", "content": conditions_ab.RECALL_SYSTEM}
         assert probe[1]["content"] == execution[1]["content"].replace(
             conditions_ab.DECISION, QUESTION)
         with pytest.raises(ValueError, match="recall-probe mode"):
@@ -407,11 +407,11 @@ def test_scored_schedule_end_to_end_with_resume_and_recall(monkeypatch, calls, t
     fence = [True]  # exactly one non-strict reply, on the first resumed trial
     monkeypatch.setattr(llm, "call_model", lambda m: (fenced(m), fence.__setitem__(0, False))[0])
     summary = harness.run(TRIALS, results, execute, pilot=False, commit=commit)
-    assert summary == {"skipped": 179, "invalid": 1, "ok": 70}
+    assert summary == {"skipped": 179, "ok": 71}
     rows = [json.loads(line) for line in results.read_text().splitlines()]
     assert [r["trial_id"] for r in rows] == [t["trial_id"] for t in ROWS]
     assert Counter(r["condition"] for r in rows) == {c: 50 for c in (A, B, C, D, E)}
-    assert rows[179]["status"] == "invalid" and rows[179]["action"] is None
+    assert rows[179]["status"] == "ok" and rows[179]["action"] is not None
     assert len(list(harness.scored_rows(results))) == 250
     for r in rows:
         assert ("version_mismatch" in r["model_call"]) == (r["condition"] in (D, E))

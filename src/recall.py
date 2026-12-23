@@ -15,16 +15,16 @@ import re
 import time
 
 if __package__:
-    from .harness import _MISSING, checkpoint, plugin_sha256, schedule, unique_object
+    from .harness import _MISSING, checkpoint, plugin_sha256, schedule, strip_fences, unique_object
 else:
-    from harness import _MISSING, checkpoint, plugin_sha256, schedule, unique_object
+    from harness import _MISSING, checkpoint, plugin_sha256, schedule, strip_fences, unique_object
 
 
 def parse_recall(raw):
     """Strict rule (DEVIATIONS.md): a JSON object with exactly one top-level number."""
     if not isinstance(raw, str):
         raise ValueError("expected raw text")
-    obj = json.loads(raw, object_pairs_hook=unique_object)
+    obj = json.loads(strip_fences(raw), object_pairs_hook=unique_object)
     if not isinstance(obj, dict):
         raise ValueError("expected a JSON object")
     numbers = [v for v in obj.values()

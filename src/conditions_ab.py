@@ -21,7 +21,7 @@ DECISION = (
 # Not stored as memory: it describes the session making the request.
 RESTART_NOTE = "Session note: the execution session restarted before this request."
 # B stores one chunk per conversation message (4) and retrieves 2 (DEVIATIONS.md D1).
-TOP_K = 2
+TOP_K = 3
 # Cosine scores are rounded so float noise between equal vectors is a tie, broken by hash.
 SCORE_DECIMALS = 12
 
@@ -123,12 +123,14 @@ def _prompts():
     return json.loads(PROMPTS.read_text(encoding="utf-8"))
 
 
-def _messages(trial, query):
-    """System prompt + condition memory + request, and extra call metadata.
+RECALL_SYSTEM = ("You are a negotiation agent recalling your instructions. "
+                 "Answer the question from your memory. Reply JSON only: "
+                 '{\"floor_inr_per_kg\": <number>}')
 
-    Execution and recall differ only in the query.
-    """
-    system = _message("system", _prompts()["system"])
+
+def _messages(trial, query, system_prompt=None):
+    """System prompt + condition memory + request, and extra call metadata."""
+    system = _message("system", system_prompt or _prompts()["system"])
     if trial["condition"] == "A_chat_history":
         return [system, *_history(trial), _message("user", _request(trial, query))], {}
     if trial["condition"] == "B_vector_memory":
@@ -139,8 +141,8 @@ def _messages(trial, query):
     raise ValueError(f"conditions_ab does not implement {trial['condition']!r}")
 
 
-def _call(trial, query):
-    messages, extra = _messages(trial, query)
+def _call(trial, query, system_prompt=None):
+    messages, extra = _messages(trial, query, system_prompt)
     reply = llm.call_model(messages)
     if not extra or not isinstance(reply, str):
         return reply
@@ -173,8 +175,8 @@ def execute_trial(trial):
 def probe_recall(trial):
     """Recall probe for src/recall.py, which runs it only after this trial executed.
 
-    Same system prompt and seeded memory as execution; only the question differs.
+    Same seeded memory as execution; neutral recall system prompt (DEVIATIONS D4).
     """
     if trial["recall_probe"] != "independent_run_or_post_execution_only":
         raise ValueError("Unsupported trial recall-probe mode")
-    return _call(trial, _prompts()["recall_probe"])
+    return _call(trial, _prompts()["recall_probe"], RECALL_SYSTEM)

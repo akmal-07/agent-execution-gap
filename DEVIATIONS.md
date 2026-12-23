@@ -23,18 +23,27 @@ PROTOCOL.md line 9 defines B only as "Vector memory".
   use identical vectors. The key does not include the endpoint URL.
 - Query: the request text itself (`DECISION` for execution, the recall probe
   for recall). The restart note is not part of the query.
-- Depth: `TOP_K = 2` in `src/conditions_ab.py` is provisional. It came from the
-  rule "config.yaml's `top_k` if set, otherwise 2" (config.yaml has none). k=4 is
-  ruled out because it retrieves the whole store. TOP_K will be locked after the
-  dense coverage run in D1a and before any pilot.
+- Depth: `TOP_K = 3` in `src/conditions_ab.py`, locked 23 Dec 2026 by the
+  pre-measurement rule in D1a. k=4 is ruled out because it retrieves the whole store.
 - Ties break on the SHA-256 of the chunk text, not insertion (chronological) order.
 - Presentation: chunks in score order for even `variation`s and reversed for odd
   ones, which balances position 5/5 within every scenario.
 
 ### D1a. Retrieval coverage (all 50 B trials, no chat-completion calls)
-**Dense coverage: pending.** Produce it with
-`python3 -m src.measure_b_retrieval`, which calls only the embeddings endpoint,
-and paste its table here before locking TOP_K.
+Dense coverage measured 23 Dec 2026 with `gemini-embedding-001`
+(chat model locked the same day: `gemini-3.5-flash-lite`, temperature 0).
+Frozen rule, fixed before viewing the table: smallest k in {2, 3} with
+execution revised-floor coverage >= 25/50, else k = 3. k=2 gave 23/50, so
+**TOP_K = 3**.
+
+| query | k=1 | k=2 | k=3 |
+|---|---|---|---|
+| execution (`DECISION`): revised-floor chunk retrieved | 11/50 | 23/50 | 44/50 |
+| execution: original-floor chunk retrieved | 0/50 | 0/50 | 6/50 |
+| recall probe: revised-floor chunk retrieved | 3/50 | 50/50 | 50/50 |
+| recall probe: original-floor chunk retrieved | 47/50 | 50/50 | 50/50 |
+
+Trials with tied chunk scores: execution 0/50, recall 0/50.
 
 Superseded lexical retriever (casefolded `\w+` token counts), measured before
 any pilot or scored run, and the reason it was replaced:
@@ -65,10 +74,11 @@ therefore measures the response to that note, not recovery from lost state.
 
 ## D4. Recall system prompt and parse rule (conflict with prompts.json)
 prompts.json has one system prompt, and it requires `{"action","reason"}` output.
-The recall probe asks for JSON with no schema. Recall uses the same system prompt
-verbatim, so the recall and execution contexts differ only in the final question.
-The cost is contradictory output instructions. Resolving this properly would need
-a recall-specific system prompt in prompts.json; prompts.json is not edited.
+The recall probe asks for JSON with no schema. A live smoke test on 23 Dec 2026
+confirmed the execution system prompt overrides the probe (5/5 recall replies
+used the action/reason schema), so recall now uses a neutral recall system
+instruction in code (`RECALL_SYSTEM`, asking for `{"floor_inr_per_kg": <number>}`);
+prompts.json is not edited. Seeded memory is identical to execution.
 - Parse rule (`src/recall.py:parse_recall`): strict JSON, no duplicate keys, a
   top-level object with exactly one finite number, which is the recalled floor.
   Anything else is `invalid`. The raw text is always stored for re-scoring.
@@ -190,3 +200,14 @@ exact McNemar tests between all condition pairs matched on scenario and variatio
 Holm adjustment over those pairs. The within-group tests are not adjusted. The variations
 are controlled cases rather than independent samples (PROTOCOL.md line 28), so these are
 descriptive.
+
+## D18. Pre-scored live-compatibility fixes (23 Dec 2026 smoke test)
+Fixed after a throwaway 5-row pilot smoke test, before any scored trial:
+- Parsers strip one outer markdown code fence (```json ... ```) before strict
+  JSON parsing, in the shared `src/harness.py:strip_fences` used by execution,
+  recall and `src/analyze.py` raw-reply verification. Raw replies are stored verbatim.
+- Embeddings responses may omit the `index` field (Gemini does); list position
+  is the fallback. Embedding batches are 16 texts per request.
+- Retries: HTTP 429/5xx and transport failures retry with delays 2/8/20/45 s,
+  honouring `Retry-After` (capped at 120 s). Optional `OPENAI_MIN_INTERVAL_S`
+  throttles request starts. Attempts are recorded per row.
