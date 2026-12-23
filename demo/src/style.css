@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{color-scheme:dark;background:#0b0e11;color:#f3f6f8;font:15px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;--cyan:#62e5f4;--mint:#59e9b4;--line:#293139}
+body{margin:0;background:radial-gradient(ellipse at 28% 0%,#10232866,transparent 48%)}
+main{max-width:1210px;padding:0 38px 40px;margin:auto;min-height:100vh}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+.logo,.mark{display:grid;place-items:center;border-radius:11px;width:42px;height:42px;background:#153239;color:var(--cyan)}
+.logo{background:var(--cyan);color:#0c2226}
+h1{font-size:clamp(25px,3vw,35px);font-weight:650;letter-spacing:-.045em;line-height:1.18}
+h2{font-size:19px;font-weight:620;letter-spacing:-.025em}
+p,footer,label,.line span{color:#aab6c0;font-size:14px}
+button,nav,.switch{display:flex;align-items:center}
+button{gap:7px;justify-content:center;font-weight:550;font-size:13px;min-height:36px;padding:7px 13px;border-radius:8px;color:#b5c0ca;transition:background .18s,color .18s}
+button:disabled{opacity:.38;cursor:default}
+button:not(:disabled):hover{background:#253039;color:white}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+button svg{width:16px;height:16px}
+nav button[aria-pressed=true],.preset[aria-pressed=true]{background:#102b31;color:var(--cyan)}
+.switch{border:1px solid var(--line);border-radius:11px;background:#0b0f13;padding:3px}
+.switch button{min-height:30px;font-size:12px}
+.switch button[aria-pressed=true]{background:#273139;color:white}
+i{width:7px;height:7px;background:#626c73;border-radius:50%}
+[aria-pressed=true] i{background:var(--mint);box-shadow:0 0 9px #5becb884}
+.panel{border:1px solid var(--line);border-radius:16px;background:#13181d;box-shadow:0 6px 18px #0001}
+small,.phase,code,pre,li{font:12px/1.55 ui-monospace,Consolas,monospace}
+small{color:#9aaab7;text-transform:uppercase;letter-spacing:.075em;font-size:11px}
+.preset,.outline{border:1px solid #303a43}
+.preset[aria-pressed=true]{border-color:#286670}
+label b{font-size:22px;letter-spacing:-.04em;color:white;font-variant-numeric:tabular-nums}
+em{font-style:normal;font-weight:400;font-size:12px;color:#96a5b2;letter-spacing:0;margin-left:3px}
+input[type=range]{appearance:none;width:100%;height:5px;display:block;border-radius:5px;margin:13px 0 9px;cursor:pointer;accent-color:var(--cyan)}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--cyan);border:3px solid #132329;box-shadow:0 0 0 1px #44bbc8;width:16px;height:16px;border-radius:50%}
+.transport{padding:21px 0}
+.primary{background:var(--cyan);color:#062227;min-width:94px}
+.primary:not(:disabled):hover{background:#a1f2fa;color:#071315}
+.segment{height:4px;border-radius:5px;background:#2d353c;flex:1}
+.lit{background:var(--cyan)}
+.phase{color:#c4d1dc}
+.lane{padding:22px;position:relative;overflow:hidden}
+.lane:before{position:absolute;content:"";height:2px;top:0;left:0;right:0;background:linear-gradient(90deg,#62839a,transparent)}
+.swarm:before{background:linear-gradient(90deg,#4de5ac,transparent)}
+.standard .mark{color:#b4c7da;background:#25313e}
+.swarm .mark{color:var(--mint);background:#14332c}
+.swarm small{color:var(--mint)}
+.line,.outcome{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.line{border-top:1px solid #252e35;min-height:39px;font-size:13px}
+.line strong{text-align:right;font-weight:550}
+.outcome{margin-top:12px;background:#0c1116;border:1px solid #263139;border-radius:11px;padding:13px 17px;color:#aebdca}
+h3{font-size:23px;line-height:1.22;font-weight:680;letter-spacing:-.025em}
+.good{background:#102921;color:var(--mint);border-color:#245744}
+.bad{background:#301c20;color:#ff9692;border-color:#643539}
+.outcome small{color:inherit}
+.lane p{font-size:13px}
+code{color:var(--cyan);background:#133139;padding:1px 7px;border-radius:5px}
+pre,ol{background:#0b1014;color:#a5e1e6;padding:16px;border-radius:9px;max-height:290px;overflow:auto}
+li{display:flex;align-items:center;gap:9px;padding:4px;color:#a6e3c8}
+footer{padding:18px 2px;font-size:12px;line-height:1.7}
+table{width:100%;font-size:13px;text-align:left}
+td,th{padding:14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{color:#92adbb;font-weight:500}
+@media(max-width:720px){main{padding:0 15px 25px}header{padding:15px 0}nav{width:100%}nav button{flex:1;padding:7px 3px}.lane{padding:16px}.phase{width:100%}.transport{gap:7px}.preset{padding:6px 10px}.line span{font-size:13px}h2{font-size:17px}}
