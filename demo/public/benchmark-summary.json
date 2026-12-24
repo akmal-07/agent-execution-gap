@@ -1,0 +1,23 @@
+{
+  "label": "PENDING",
+  "provenance": {
+    "schedule_sha256": null,
+    "commit": null,
+    "plugin_sha256": null,
+    "execution_plugin": null,
+    "recall_plugin": null,
+    "requested_models": [],
+    "served_models": [],
+    "embedding_models": [],
+    "base_urls": []
+  },
+  "warnings": [],
+  "cost_rates_per_million_tokens": null,
+  "overall": {
+    "n": 0
+  },
+  "by_condition": {},
+  "by_scenario": {},
+  "by_condition_scenario": {},
+  "pairwise_execution": []
+}
