@@ -1,26 +1,26 @@
 @page {
   size: A4;
-  margin: 20mm 17mm 19mm;
+  margin: 16mm 16mm 15mm;
   @top-left { content: "THE ₹15 DEAL     /     AGENT EXECUTION"; }
   @top-right { color: #dc2626; }
   @bottom-left { content: "MOHAMMED AKMAL     /     IRYS"; }
   @bottom-right { content: counter(page) "   /   " counter(pages); }
-  font: bold 8pt "DejaVu Sans"; color: #475569;
+  font: bold 8pt "Noto Sans","DejaVu Sans"; color: #475569;
 }
 * { box-sizing: border-box; }
-body { font: 10pt/1.48 "DejaVu Sans",sans-serif; color:#0f172a; margin:0; background:white; }
-section { break-before: page; border-top: 2.5pt solid #0891b2; padding-top: 4mm; }
+body { font: 9.8pt/1.42 "Noto Sans","DejaVu Sans",sans-serif; color:#0f172a; margin:0; background:white; }
+section { break-before: page; border-top: 2.5pt solid #0891b2; padding-top: 3mm; }
 section:first-child { break-before:auto; }
 h1,h2,h3 { letter-spacing:-.035em; line-height:1.16; break-after:avoid; }
-h1 { font-size:39pt; margin:5mm 0 3mm; }
-h2 { font-size:18pt; margin:4mm 0; }
+h1 { font-size:36pt; margin:3mm 0 2mm; }
+h2 { font-size:17pt; margin:3mm 0 2mm; }
 h3 { font-size:12pt; margin:4mm 0 2mm; }
-p { margin: 2.8mm 0; orphans:2; widows:2; }
+p { margin: 2.2mm 0; orphans:2; widows:2; }
 .lead { font-size:14pt; line-height:1.33; color:#155e75; }
-.eyebrow { font:bold 8pt "DejaVu Sans"; color:#0e7490; letter-spacing:.1em; text-transform:uppercase; }
-aside { background:#ecfdf5; border-left:3pt solid #059669; margin:4mm 0; padding:3mm; font-size:9.5pt; white-space:pre-line; overflow-wrap:anywhere; }
+.eyebrow { font:bold 8pt "Noto Sans","DejaVu Sans"; color:#0e7490; letter-spacing:.1em; text-transform:uppercase; }
+aside { background:#ecfdf5; border-left:3pt solid #059669; margin:3mm 0; padding:2.5mm; font-size:9.5pt; white-space:pre-line; overflow-wrap:anywhere; }
 .warn { border-color:#dc2626; background:#fff1f2; }
-table { table-layout:fixed; border-collapse:collapse; width:100%; margin:3mm 0; font:8pt/1.32 "DejaVu Sans"; font-variant-numeric:tabular-nums; }
+table { table-layout:fixed; border-collapse:collapse; width:100%; margin:3mm 0; font:8pt/1.32 "Noto Sans","DejaVu Sans"; font-variant-numeric:tabular-nums; }
 th,td { padding:1.65mm 1mm; text-align:right; overflow-wrap:anywhere; vertical-align:middle; }
 th { background:#0f172a; color:white; font-size:7.7pt; }
 th:first-child,td:first-child { text-align:left; width:18%; font-weight:bold; }
@@ -28,10 +28,12 @@ tr:nth-child(even) { background:#eff6f8; }
 tr,figure { break-inside:avoid; }
 .wide td,.wide th { text-align:left; padding:1.6mm 2mm; }
 .wide td:first-child,.wide th:first-child { width:19%; }
-figure { margin:4mm 0; padding:0; }
+figure { margin:3mm 0; padding:0; }
 svg { display:block; width:100%; height:auto; margin:2mm auto; }
 figcaption,.note,footer { color:#475569; font-size:8.5pt; line-height:1.43; }
-footer { margin-top:5mm; border-top:1px solid #cbd5e1; padding-top:3mm; overflow-wrap:anywhere; font:7.7pt/1.6 "DejaVu Sans Mono"; }
+footer { margin-top:3.5mm; border-top:1px solid #cbd5e1; padding-top:3mm; overflow-wrap:anywhere; font:7.7pt/1.6 "DejaVu Sans Mono"; }
 @media screen { body { background:#eef3f6; } section { max-width:820px; margin:1em auto; background:white; padding:5%; } }
 .appendix th:first-child,.appendix td:first-child { width:29%; }
 .appendix td { padding:1.35mm 1mm; }
+
+figcaption { break-before:avoid; }

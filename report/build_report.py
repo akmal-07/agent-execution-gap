@@ -100,7 +100,7 @@ def render(s, stamp):
     def rate_table(grouped):
         keys = ["recall_accuracy", "correction_propagation", "reversal_accuracy",
                 "stale_acceptance_rate", "stale_rejection_rate", "false_rejection_rate"]
-        return table(["Group", "n", "Recall", "Execute", "Reverse", "Stale +", "Stale −", "False −"],
+        return table(["Group", "n", "Recall", "Execute", "Reverse", "Stale +", "Stale -", "False -"],
                      [[name, g.get("n"), *(pct(g, k) for k in keys)] for name, g in grouped])
 
     conditions = [(c, by.get(c, {})) for c in CODES]
@@ -154,7 +154,7 @@ def render(s, stamp):
             breakdown.append([name+" · "+c, g.get("n"), pct(g,"recall_accuracy"),
                               pct(g,"correction_propagation"), pct(g,"stale_acceptance_rate"),
                               pct(g,"stale_rejection_rate"), get(g,"gap","recall_right_wrong_action")])
-    detail = table(["Scenario · group", "n", "Recall", "Execute", "Stale +", "Stale −", "Recall right, action wrong"], breakdown)
+    detail = table(["Scenario · group", "n", "Recall", "Execute", "Stale +", "Stale -", "Recall right, action wrong"], breakdown)
     style = (HERE/"style.css").read_text(encoding="utf-8")
     flag = "SCORED" if label == "SCORED" else ("MOCK / SYNTHETIC" if label == MOCK else "UNSCORED PILOT")
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -218,7 +218,7 @@ It does not measure whether the model correctly recalled or acted on that price.
 {figure(2,"Recall and execution accuracy","Bars show scheduled-case rates. Whiskers show 95% Wilson intervals when available. The right column counts correct recall paired with an explicit wrong action.")}
 {rate_table(conditions)}
 <p class="note">Execute = correction_propagation. Reverse = reversal_accuracy. Stale + = stale acceptance.
-Stale − = stale rejection. False − = false rejection. Dashes indicate missing data or an undefined rate.</p>
+Stale - = stale rejection. False - = false rejection. Dashes indicate missing data or an undefined rate.</p>
 <h3>Joint outcomes</h3>{joint}
 <p>Wrong action and no action both require correct recall here. Exec only means a correct action without
 correct recall. Exact p compares recall with execution within each group using paired discordances.
@@ -279,7 +279,7 @@ statistics. Figure 1 uses the fixed D1a calibration.</p>
 <footer>Source · github.com/akmal-07/agent-execution-gap · Protocol v0.2<br>
 Methods · PROTOCOL.md · metrics.md · DEVIATIONS.md · src/analyze.py</footer></section>
 <section class="appendix"><h2>Appendix &nbsp; / &nbsp; All scheduled cells</h2>
-<p class="note">Recall right, action wrong counts a correct post-execution probe paired with an explicit wrong action. The model always executes first. Stale + and stale − use their respective eligible denominators. Dashes indicate undefined or unavailable rates.</p>
+<p class="note">Recall right, action wrong counts a correct post-execution probe paired with an explicit wrong action. The model always executes first. Stale + and stale - use their respective eligible denominators. Dashes indicate undefined or unavailable rates.</p>
 {detail}</section>
 </body></html>"""
     return html, figs
