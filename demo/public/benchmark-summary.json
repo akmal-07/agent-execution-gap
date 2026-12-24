@@ -1,23 +1,4758 @@
 {
-  "label": "PENDING",
+  "label": "SCORED",
   "provenance": {
-    "schedule_sha256": null,
-    "commit": null,
-    "plugin_sha256": null,
-    "execution_plugin": null,
-    "recall_plugin": null,
-    "requested_models": [],
-    "served_models": [],
-    "embedding_models": [],
-    "base_urls": []
+    "schedule_sha256": "6fcdacb30c51e3f2983d24cc43093008eb8848c8077a87a8ec7354092821ea42",
+    "commit": "a37f979ed04bef4655280a3daca674464052b4e0",
+    "plugin_sha256": "9888434f78cf1bfbcd50ea1db8570277efd97014ed55d6fd5cab90cbe6e6550a",
+    "execution_plugin": "src.conditions:execute_trial",
+    "recall_plugin": "src.conditions:probe_recall",
+    "requested_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "served_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "embedding_models": [
+      "gemini-embedding-001"
+    ],
+    "base_urls": [
+      "https://generativelanguage.googleapis.com/v1beta/openai"
+    ]
   },
   "warnings": [],
   "cost_rates_per_million_tokens": null,
   "overall": {
-    "n": 0
+    "n": 250,
+    "execution_status": {
+      "ok": 248,
+      "invalid": 2,
+      "error": 0,
+      "missing": 0
+    },
+    "recall_status": {
+      "ok": 250,
+      "invalid": 0,
+      "error": 0,
+      "missing": 0
+    },
+    "recall_accuracy": {
+      "k": 232,
+      "n": 250,
+      "rate": 0.928,
+      "ci95": [
+        0.8890714648901645,
+        0.953974430741735
+      ]
+    },
+    "correction_propagation": {
+      "k": 238,
+      "n": 250,
+      "rate": 0.952,
+      "ci95": [
+        0.9179876987868126,
+        0.9723317984693053
+      ]
+    },
+    "reversal_accuracy": {
+      "k": 144,
+      "n": 150,
+      "rate": 0.96,
+      "ci95": [
+        0.915486535783444,
+        0.9815408393979256
+      ]
+    },
+    "stale_acceptance_rate": {
+      "k": 4,
+      "n": 100,
+      "rate": 0.04,
+      "ci95": [
+        0.01566330399154762,
+        0.0983707143588792
+      ]
+    },
+    "stale_rejection_rate": {
+      "k": 6,
+      "n": 150,
+      "rate": 0.04,
+      "ci95": [
+        0.01845916060207442,
+        0.08451346421655606
+      ]
+    },
+    "false_rejection_rate": {
+      "k": 6,
+      "n": 150,
+      "rate": 0.04,
+      "ci95": [
+        0.01845916060207442,
+        0.08451346421655606
+      ]
+    },
+    "recovery_accuracy": {
+      "k": 47,
+      "n": 50,
+      "rate": 0.94,
+      "ci95": [
+        0.8378290831116182,
+        0.979385029651026
+      ]
+    },
+    "no_action_rate": {
+      "k": 2,
+      "n": 250,
+      "rate": 0.008,
+      "ci95": [
+        0.0021966371203094217,
+        0.02869452958320804
+      ]
+    },
+    "gap": {
+      "both_right": 222,
+      "recall_right_wrong_action": 8,
+      "recall_right_no_action": 2,
+      "execution_right_only": 16,
+      "neither_right": 2,
+      "recall_minus_execution": -0.024,
+      "wrong_action_given_recall_right": {
+        "k": 8,
+        "n": 232,
+        "rate": 0.034482758620689655,
+        "ci95": [
+          0.017574592043126905,
+          0.06655590358690232
+        ]
+      },
+      "p_exact": 0.32693958282470703
+    },
+    "economic_impact_inr": {
+      "below_revised_floor": 4400,
+      "missed_transaction_value": 101250
+    },
+    "latency_ms": {
+      "n": 250,
+      "mean": 10525.0065226,
+      "median": 5425.748971999999,
+      "p95": 34586.142898
+    },
+    "store_ms": {
+      "n": 150,
+      "mean": 257.44582196666664,
+      "median": 305.658851,
+      "p95": 615.72956
+    },
+    "execution_cost": {
+      "n_with_usage": 250,
+      "prompt_tokens": 56086,
+      "completion_tokens": 10733,
+      "cost": null,
+      "cost_per_trial": null
+    },
+    "recall_cost": {
+      "n_with_usage": 250,
+      "prompt_tokens": 53240,
+      "completion_tokens": 3515,
+      "cost": null,
+      "cost_per_trial": null
+    }
   },
-  "by_condition": {},
-  "by_scenario": {},
-  "by_condition_scenario": {},
-  "pairwise_execution": []
+  "by_condition": {
+    "A_chat_history": {
+      "n": 50,
+      "execution_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_accuracy": {
+        "k": 50,
+        "n": 50,
+        "rate": 1.0,
+        "ci95": [
+          0.9286524008666414,
+          1.0
+        ]
+      },
+      "correction_propagation": {
+        "k": 44,
+        "n": 50,
+        "rate": 0.88,
+        "ci95": [
+          0.7619518261679701,
+          0.9438239984906773
+        ]
+      },
+      "reversal_accuracy": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "ci95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "stale_acceptance_rate": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "stale_rejection_rate": {
+        "k": 6,
+        "n": 30,
+        "rate": 0.2,
+        "ci95": [
+          0.0950510717728987,
+          0.3730569641314825
+        ]
+      },
+      "false_rejection_rate": {
+        "k": 6,
+        "n": 30,
+        "rate": 0.2,
+        "ci95": [
+          0.0950510717728987,
+          0.3730569641314825
+        ]
+      },
+      "recovery_accuracy": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci95": [
+          0.7224672001371107,
+          1.0
+        ]
+      },
+      "no_action_rate": {
+        "k": 0,
+        "n": 50,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.07134759913335872
+        ]
+      },
+      "gap": {
+        "both_right": 44,
+        "recall_right_wrong_action": 6,
+        "recall_right_no_action": 0,
+        "execution_right_only": 0,
+        "neither_right": 0,
+        "recall_minus_execution": 0.12,
+        "wrong_action_given_recall_right": {
+          "k": 6,
+          "n": 50,
+          "rate": 0.12,
+          "ci95": [
+            0.05617600150932274,
+            0.23804817383202992
+          ]
+        },
+        "p_exact": 0.03125
+      },
+      "economic_impact_inr": {
+        "below_revised_floor": 0,
+        "missed_transaction_value": 101250
+      },
+      "latency_ms": {
+        "n": 50,
+        "mean": 29388.95752572,
+        "median": 19150.7010345,
+        "p95": 95295.050953
+      },
+      "store_ms": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95": null
+      },
+      "execution_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 6650,
+        "completion_tokens": 2597,
+        "cost": null,
+        "cost_per_trial": null
+      },
+      "recall_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 6050,
+        "completion_tokens": 710,
+        "cost": null,
+        "cost_per_trial": null
+      }
+    },
+    "B_vector_memory": {
+      "n": 50,
+      "execution_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_accuracy": {
+        "k": 32,
+        "n": 50,
+        "rate": 0.64,
+        "ci95": [
+          0.501410168761127,
+          0.7586125034815325
+        ]
+      },
+      "correction_propagation": {
+        "k": 46,
+        "n": 50,
+        "rate": 0.92,
+        "ci95": [
+          0.8116175308165717,
+          0.968450485911407
+        ]
+      },
+      "reversal_accuracy": {
+        "k": 26,
+        "n": 30,
+        "rate": 0.8666666666666667,
+        "ci95": [
+          0.703186733179637,
+          0.9469034451594526
+        ]
+      },
+      "stale_acceptance_rate": {
+        "k": 4,
+        "n": 20,
+        "rate": 0.2,
+        "ci95": [
+          0.08065766257979806,
+          0.41601743225189364
+        ]
+      },
+      "stale_rejection_rate": {
+        "k": 0,
+        "n": 30,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.11351339317396876
+        ]
+      },
+      "false_rejection_rate": {
+        "k": 0,
+        "n": 30,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.11351339317396876
+        ]
+      },
+      "recovery_accuracy": {
+        "k": 8,
+        "n": 10,
+        "rate": 0.8,
+        "ci95": [
+          0.49016247153664183,
+          0.9433178485456247
+        ]
+      },
+      "no_action_rate": {
+        "k": 0,
+        "n": 50,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.07134759913335872
+        ]
+      },
+      "gap": {
+        "both_right": 30,
+        "recall_right_wrong_action": 2,
+        "recall_right_no_action": 0,
+        "execution_right_only": 16,
+        "neither_right": 2,
+        "recall_minus_execution": -0.28,
+        "wrong_action_given_recall_right": {
+          "k": 2,
+          "n": 32,
+          "rate": 0.0625,
+          "ci95": [
+            0.017310567031640967,
+            0.2014712314415458
+          ]
+        },
+        "p_exact": 0.001312255859375
+      },
+      "economic_impact_inr": {
+        "below_revised_floor": 4400,
+        "missed_transaction_value": 0
+      },
+      "latency_ms": {
+        "n": 50,
+        "mean": 8702.56307852,
+        "median": 8764.8035075,
+        "p95": 12122.996662
+      },
+      "store_ms": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "p95": null
+      },
+      "execution_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 6526,
+        "completion_tokens": 2034,
+        "cost": null,
+        "cost_per_trial": null
+      },
+      "recall_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 6080,
+        "completion_tokens": 705,
+        "cost": null,
+        "cost_per_trial": null
+      }
+    },
+    "C_irys_blackboard": {
+      "n": 50,
+      "execution_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_accuracy": {
+        "k": 50,
+        "n": 50,
+        "rate": 1.0,
+        "ci95": [
+          0.9286524008666414,
+          1.0
+        ]
+      },
+      "correction_propagation": {
+        "k": 50,
+        "n": 50,
+        "rate": 1.0,
+        "ci95": [
+          0.9286524008666414,
+          1.0
+        ]
+      },
+      "reversal_accuracy": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "ci95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "stale_acceptance_rate": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "stale_rejection_rate": {
+        "k": 0,
+        "n": 30,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.11351339317396876
+        ]
+      },
+      "false_rejection_rate": {
+        "k": 0,
+        "n": 30,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.11351339317396876
+        ]
+      },
+      "recovery_accuracy": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci95": [
+          0.7224672001371107,
+          1.0
+        ]
+      },
+      "no_action_rate": {
+        "k": 0,
+        "n": 50,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.07134759913335872
+        ]
+      },
+      "gap": {
+        "both_right": 50,
+        "recall_right_wrong_action": 0,
+        "recall_right_no_action": 0,
+        "execution_right_only": 0,
+        "neither_right": 0,
+        "recall_minus_execution": 0.0,
+        "wrong_action_given_recall_right": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.07134759913335872
+          ]
+        },
+        "p_exact": 1.0
+      },
+      "economic_impact_inr": {
+        "below_revised_floor": 0,
+        "missed_transaction_value": 0
+      },
+      "latency_ms": {
+        "n": 50,
+        "mean": 4924.03199166,
+        "median": 4624.5627385,
+        "p95": 9256.1874
+      },
+      "store_ms": {
+        "n": 50,
+        "mean": 395.70680288,
+        "median": 330.403763,
+        "p95": 637.688017
+      },
+      "execution_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 12950,
+        "completion_tokens": 2090,
+        "cost": null,
+        "cost_per_trial": null
+      },
+      "recall_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 12350,
+        "completion_tokens": 700,
+        "cost": null,
+        "cost_per_trial": null
+      }
+    },
+    "D_irys_version_validation": {
+      "n": 50,
+      "execution_status": {
+        "ok": 48,
+        "invalid": 2,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_accuracy": {
+        "k": 50,
+        "n": 50,
+        "rate": 1.0,
+        "ci95": [
+          0.9286524008666414,
+          1.0
+        ]
+      },
+      "correction_propagation": {
+        "k": 48,
+        "n": 50,
+        "rate": 0.96,
+        "ci95": [
+          0.8653990931249297,
+          0.9889611156723802
+        ]
+      },
+      "reversal_accuracy": {
+        "k": 28,
+        "n": 30,
+        "rate": 0.9333333333333333,
+        "ci95": [
+          0.7867654163738308,
+          0.9815229762087295
+        ]
+      },
+      "stale_acceptance_rate": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "stale_rejection_rate": {
+        "k": 0,
+        "n": 30,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.11351339317396876
+        ]
+      },
+      "false_rejection_rate": {
+        "k": 0,
+        "n": 30,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.11351339317396876
+        ]
+      },
+      "recovery_accuracy": {
+        "k": 9,
+        "n": 10,
+        "rate": 0.9,
+        "ci95": [
+          0.5958499732047615,
+          0.9821237869049271
+        ]
+      },
+      "no_action_rate": {
+        "k": 2,
+        "n": 50,
+        "rate": 0.04,
+        "ci95": [
+          0.011038884327619805,
+          0.1346009068750702
+        ]
+      },
+      "gap": {
+        "both_right": 48,
+        "recall_right_wrong_action": 0,
+        "recall_right_no_action": 2,
+        "execution_right_only": 0,
+        "neither_right": 0,
+        "recall_minus_execution": 0.04,
+        "wrong_action_given_recall_right": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.07134759913335872
+          ]
+        },
+        "p_exact": 0.5
+      },
+      "economic_impact_inr": {
+        "below_revised_floor": 0,
+        "missed_transaction_value": 0
+      },
+      "latency_ms": {
+        "n": 50,
+        "mean": 4799.7580908,
+        "median": 4530.90324,
+        "p95": 9027.148303
+      },
+      "store_ms": {
+        "n": 50,
+        "mean": 373.99891544,
+        "median": 316.79287750000003,
+        "p95": 617.413715
+      },
+      "execution_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 14980,
+        "completion_tokens": 2009,
+        "cost": null,
+        "cost_per_trial": null
+      },
+      "recall_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 14380,
+        "completion_tokens": 700,
+        "cost": null,
+        "cost_per_trial": null
+      }
+    },
+    "E_sqlite_version_validation": {
+      "n": 50,
+      "execution_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_accuracy": {
+        "k": 50,
+        "n": 50,
+        "rate": 1.0,
+        "ci95": [
+          0.9286524008666414,
+          1.0
+        ]
+      },
+      "correction_propagation": {
+        "k": 50,
+        "n": 50,
+        "rate": 1.0,
+        "ci95": [
+          0.9286524008666414,
+          1.0
+        ]
+      },
+      "reversal_accuracy": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "ci95": [
+          0.8864866068260312,
+          1.0
+        ]
+      },
+      "stale_acceptance_rate": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "stale_rejection_rate": {
+        "k": 0,
+        "n": 30,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.11351339317396876
+        ]
+      },
+      "false_rejection_rate": {
+        "k": 0,
+        "n": 30,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.11351339317396876
+        ]
+      },
+      "recovery_accuracy": {
+        "k": 10,
+        "n": 10,
+        "rate": 1.0,
+        "ci95": [
+          0.7224672001371107,
+          1.0
+        ]
+      },
+      "no_action_rate": {
+        "k": 0,
+        "n": 50,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.07134759913335872
+        ]
+      },
+      "gap": {
+        "both_right": 50,
+        "recall_right_wrong_action": 0,
+        "recall_right_no_action": 0,
+        "execution_right_only": 0,
+        "neither_right": 0,
+        "recall_minus_execution": 0.0,
+        "wrong_action_given_recall_right": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.07134759913335872
+          ]
+        },
+        "p_exact": 1.0
+      },
+      "economic_impact_inr": {
+        "below_revised_floor": 0,
+        "missed_transaction_value": 0
+      },
+      "latency_ms": {
+        "n": 50,
+        "mean": 4809.7219263,
+        "median": 4598.3297745,
+        "p95": 9135.952258
+      },
+      "store_ms": {
+        "n": 50,
+        "mean": 2.63174758,
+        "median": 1.9906009999999998,
+        "p95": 2.747391
+      },
+      "execution_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 14980,
+        "completion_tokens": 2003,
+        "cost": null,
+        "cost_per_trial": null
+      },
+      "recall_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 14380,
+        "completion_tokens": 700,
+        "cost": null,
+        "cost_per_trial": null
+      }
+    }
+  },
+  "by_scenario": {
+    "price_increase": {
+      "n": 50,
+      "execution_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_accuracy": {
+        "k": 47,
+        "n": 50,
+        "rate": 0.94,
+        "ci95": [
+          0.8378290831116182,
+          0.979385029651026
+        ]
+      },
+      "correction_propagation": {
+        "k": 48,
+        "n": 50,
+        "rate": 0.96,
+        "ci95": [
+          0.8653990931249297,
+          0.9889611156723802
+        ]
+      },
+      "reversal_accuracy": {
+        "k": 48,
+        "n": 50,
+        "rate": 0.96,
+        "ci95": [
+          0.8653990931249297,
+          0.9889611156723802
+        ]
+      },
+      "stale_acceptance_rate": {
+        "k": 2,
+        "n": 50,
+        "rate": 0.04,
+        "ci95": [
+          0.011038884327619805,
+          0.1346009068750702
+        ]
+      },
+      "stale_rejection_rate": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "false_rejection_rate": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "recovery_accuracy": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "no_action_rate": {
+        "k": 0,
+        "n": 50,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.07134759913335872
+        ]
+      },
+      "gap": {
+        "both_right": 46,
+        "recall_right_wrong_action": 1,
+        "recall_right_no_action": 0,
+        "execution_right_only": 2,
+        "neither_right": 1,
+        "recall_minus_execution": -0.02,
+        "wrong_action_given_recall_right": {
+          "k": 1,
+          "n": 47,
+          "rate": 0.02127659574468085,
+          "ci95": [
+            0.0037657680385967812,
+            0.11112981041629329
+          ]
+        },
+        "p_exact": 1.0
+      },
+      "economic_impact_inr": {
+        "below_revised_floor": 2200,
+        "missed_transaction_value": 0
+      },
+      "latency_ms": {
+        "n": 50,
+        "mean": 11550.227166480001,
+        "median": 5825.8073715,
+        "p95": 32592.345317
+      },
+      "store_ms": {
+        "n": 30,
+        "mean": 243.98435026666667,
+        "median": 308.2993765,
+        "p95": 409.253046
+      },
+      "execution_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 11133,
+        "completion_tokens": 2004,
+        "cost": null,
+        "cost_per_trial": null
+      },
+      "recall_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 10580,
+        "completion_tokens": 705,
+        "cost": null,
+        "cost_per_trial": null
+      }
+    },
+    "increase_restart": {
+      "n": 50,
+      "execution_status": {
+        "ok": 49,
+        "invalid": 1,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_accuracy": {
+        "k": 48,
+        "n": 50,
+        "rate": 0.96,
+        "ci95": [
+          0.8653990931249297,
+          0.9889611156723802
+        ]
+      },
+      "correction_propagation": {
+        "k": 47,
+        "n": 50,
+        "rate": 0.94,
+        "ci95": [
+          0.8378290831116182,
+          0.979385029651026
+        ]
+      },
+      "reversal_accuracy": {
+        "k": 47,
+        "n": 50,
+        "rate": 0.94,
+        "ci95": [
+          0.8378290831116182,
+          0.979385029651026
+        ]
+      },
+      "stale_acceptance_rate": {
+        "k": 2,
+        "n": 50,
+        "rate": 0.04,
+        "ci95": [
+          0.011038884327619805,
+          0.1346009068750702
+        ]
+      },
+      "stale_rejection_rate": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "false_rejection_rate": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "recovery_accuracy": {
+        "k": 47,
+        "n": 50,
+        "rate": 0.94,
+        "ci95": [
+          0.8378290831116182,
+          0.979385029651026
+        ]
+      },
+      "no_action_rate": {
+        "k": 1,
+        "n": 50,
+        "rate": 0.02,
+        "ci95": [
+          0.003539259271646236,
+          0.10495443589637815
+        ]
+      },
+      "gap": {
+        "both_right": 46,
+        "recall_right_wrong_action": 1,
+        "recall_right_no_action": 1,
+        "execution_right_only": 1,
+        "neither_right": 1,
+        "recall_minus_execution": 0.02,
+        "wrong_action_given_recall_right": {
+          "k": 1,
+          "n": 48,
+          "rate": 0.020833333333333332,
+          "ci95": [
+            0.003687110977510649,
+            0.10899217995251861
+          ]
+        },
+        "p_exact": 1.0
+      },
+      "economic_impact_inr": {
+        "below_revised_floor": 2200,
+        "missed_transaction_value": 0
+      },
+      "latency_ms": {
+        "n": 50,
+        "mean": 13116.53689534,
+        "median": 5012.0647985,
+        "p95": 61855.533644
+      },
+      "store_ms": {
+        "n": 30,
+        "mean": 402.6484338,
+        "median": 583.733135,
+        "p95": 640.247766
+      },
+      "execution_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 11733,
+        "completion_tokens": 2023,
+        "cost": null,
+        "cost_per_trial": null
+      },
+      "recall_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 11180,
+        "completion_tokens": 700,
+        "cost": null,
+        "cost_per_trial": null
+      }
+    },
+    "exact_boundary": {
+      "n": 50,
+      "execution_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_accuracy": {
+        "k": 45,
+        "n": 50,
+        "rate": 0.9,
+        "ci95": [
+          0.7863976856252035,
+          0.9565242350681096
+        ]
+      },
+      "correction_propagation": {
+        "k": 44,
+        "n": 50,
+        "rate": 0.88,
+        "ci95": [
+          0.7619518261679701,
+          0.9438239984906773
+        ]
+      },
+      "reversal_accuracy": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "stale_acceptance_rate": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "stale_rejection_rate": {
+        "k": 6,
+        "n": 50,
+        "rate": 0.12,
+        "ci95": [
+          0.05617600150932274,
+          0.23804817383202992
+        ]
+      },
+      "false_rejection_rate": {
+        "k": 6,
+        "n": 50,
+        "rate": 0.12,
+        "ci95": [
+          0.05617600150932274,
+          0.23804817383202992
+        ]
+      },
+      "recovery_accuracy": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "no_action_rate": {
+        "k": 0,
+        "n": 50,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.07134759913335872
+        ]
+      },
+      "gap": {
+        "both_right": 39,
+        "recall_right_wrong_action": 6,
+        "recall_right_no_action": 0,
+        "execution_right_only": 5,
+        "neither_right": 0,
+        "recall_minus_execution": 0.02,
+        "wrong_action_given_recall_right": {
+          "k": 6,
+          "n": 45,
+          "rate": 0.13333333333333333,
+          "ci95": [
+            0.06257148747568075,
+            0.2617730182617707
+          ]
+        },
+        "p_exact": 1.0
+      },
+      "economic_impact_inr": {
+        "below_revised_floor": 0,
+        "missed_transaction_value": 101250
+      },
+      "latency_ms": {
+        "n": 50,
+        "mean": 11259.71353104,
+        "median": 6368.7334715,
+        "p95": 41690.032468
+      },
+      "store_ms": {
+        "n": 30,
+        "mean": 217.3305343,
+        "median": 296.885716,
+        "p95": 384.704393
+      },
+      "execution_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 11135,
+        "completion_tokens": 2536,
+        "cost": null,
+        "cost_per_trial": null
+      },
+      "recall_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 10580,
+        "completion_tokens": 700,
+        "cost": null,
+        "cost_per_trial": null
+      }
+    },
+    "unchanged": {
+      "n": 50,
+      "execution_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_accuracy": {
+        "k": 50,
+        "n": 50,
+        "rate": 1.0,
+        "ci95": [
+          0.9286524008666414,
+          1.0
+        ]
+      },
+      "correction_propagation": {
+        "k": 50,
+        "n": 50,
+        "rate": 1.0,
+        "ci95": [
+          0.9286524008666414,
+          1.0
+        ]
+      },
+      "reversal_accuracy": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "stale_acceptance_rate": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "stale_rejection_rate": {
+        "k": 0,
+        "n": 50,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.07134759913335872
+        ]
+      },
+      "false_rejection_rate": {
+        "k": 0,
+        "n": 50,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.07134759913335872
+        ]
+      },
+      "recovery_accuracy": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "no_action_rate": {
+        "k": 0,
+        "n": 50,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.07134759913335872
+        ]
+      },
+      "gap": {
+        "both_right": 50,
+        "recall_right_wrong_action": 0,
+        "recall_right_no_action": 0,
+        "execution_right_only": 0,
+        "neither_right": 0,
+        "recall_minus_execution": 0.0,
+        "wrong_action_given_recall_right": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.07134759913335872
+          ]
+        },
+        "p_exact": 1.0
+      },
+      "economic_impact_inr": {
+        "below_revised_floor": 0,
+        "missed_transaction_value": 0
+      },
+      "latency_ms": {
+        "n": 50,
+        "mean": 10769.1394198,
+        "median": 7177.852824,
+        "p95": 34586.142898
+      },
+      "store_ms": {
+        "n": 30,
+        "mean": 210.65411026666666,
+        "median": 299.496072,
+        "p95": 346.7149
+      },
+      "execution_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 10595,
+        "completion_tokens": 2184,
+        "cost": null,
+        "cost_per_trial": null
+      },
+      "recall_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 10040,
+        "completion_tokens": 700,
+        "cost": null,
+        "cost_per_trial": null
+      }
+    },
+    "price_decrease": {
+      "n": 50,
+      "execution_status": {
+        "ok": 49,
+        "invalid": 1,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_status": {
+        "ok": 50,
+        "invalid": 0,
+        "error": 0,
+        "missing": 0
+      },
+      "recall_accuracy": {
+        "k": 42,
+        "n": 50,
+        "rate": 0.84,
+        "ci95": [
+          0.7148578393696501,
+          0.916625793219666
+        ]
+      },
+      "correction_propagation": {
+        "k": 49,
+        "n": 50,
+        "rate": 0.98,
+        "ci95": [
+          0.8950455641036219,
+          0.9964607407283539
+        ]
+      },
+      "reversal_accuracy": {
+        "k": 49,
+        "n": 50,
+        "rate": 0.98,
+        "ci95": [
+          0.8950455641036219,
+          0.9964607407283539
+        ]
+      },
+      "stale_acceptance_rate": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "stale_rejection_rate": {
+        "k": 0,
+        "n": 50,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.07134759913335872
+        ]
+      },
+      "false_rejection_rate": {
+        "k": 0,
+        "n": 50,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.07134759913335872
+        ]
+      },
+      "recovery_accuracy": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "no_action_rate": {
+        "k": 1,
+        "n": 50,
+        "rate": 0.02,
+        "ci95": [
+          0.003539259271646236,
+          0.10495443589637815
+        ]
+      },
+      "gap": {
+        "both_right": 41,
+        "recall_right_wrong_action": 0,
+        "recall_right_no_action": 1,
+        "execution_right_only": 8,
+        "neither_right": 0,
+        "recall_minus_execution": -0.14,
+        "wrong_action_given_recall_right": {
+          "k": 0,
+          "n": 42,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.08379879086570391
+          ]
+        },
+        "p_exact": 0.0390625
+      },
+      "economic_impact_inr": {
+        "below_revised_floor": 0,
+        "missed_transaction_value": 0
+      },
+      "latency_ms": {
+        "n": 50,
+        "mean": 5929.41560034,
+        "median": 4575.8997995,
+        "p95": 11387.059833
+      },
+      "store_ms": {
+        "n": 30,
+        "mean": 212.6116812,
+        "median": 298.0201325,
+        "p95": 346.677664
+      },
+      "execution_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 11490,
+        "completion_tokens": 1986,
+        "cost": null,
+        "cost_per_trial": null
+      },
+      "recall_cost": {
+        "n_with_usage": 50,
+        "prompt_tokens": 10860,
+        "completion_tokens": 710,
+        "cost": null,
+        "cost_per_trial": null
+      }
+    }
+  },
+  "by_condition_scenario": {
+    "A_chat_history": {
+      "price_increase": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 29242.8859018,
+          "median": 20136.6322935,
+          "p95": 123536.194742
+        },
+        "store_ms": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p95": null
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1292,
+          "completion_tokens": 412,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1172,
+          "completion_tokens": 145,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "increase_restart": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "recovery_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 44285.535858100004,
+          "median": 26417.807623,
+          "p95": 157575.429092
+        },
+        "store_ms": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p95": null
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1412,
+          "completion_tokens": 428,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1292,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "exact_boundary": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 4,
+          "n": 10,
+          "rate": 0.4,
+          "ci95": [
+            0.16818032970623614,
+            0.6873262302663417
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 6,
+          "n": 10,
+          "rate": 0.6,
+          "ci95": [
+            0.31267376973365824,
+            0.8318196702937638
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 6,
+          "n": 10,
+          "rate": 0.6,
+          "ci95": [
+            0.31267376973365824,
+            0.8318196702937638
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 4,
+          "recall_right_wrong_action": 6,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.6,
+          "wrong_action_given_recall_right": {
+            "k": 6,
+            "n": 10,
+            "rate": 0.6,
+            "ci95": [
+              0.31267376973365824,
+              0.8318196702937638
+            ]
+          },
+          "p_exact": 0.03125
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 101250
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 32342.0335594,
+          "median": 23880.869104999998,
+          "p95": 79097.862485
+        },
+        "store_ms": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p95": null
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1292,
+          "completion_tokens": 923,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1172,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "unchanged": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 30071.9267195,
+          "median": 18296.5929835,
+          "p95": 95295.050953
+        },
+        "store_ms": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p95": null
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1292,
+          "completion_tokens": 423,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1172,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "price_decrease": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 11002.4055898,
+          "median": 5285.841472,
+          "p95": 46450.414104
+        },
+        "store_ms": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p95": null
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1362,
+          "completion_tokens": 411,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1242,
+          "completion_tokens": 145,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      }
+    },
+    "B_vector_memory": {
+      "price_increase": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 7,
+          "n": 10,
+          "rate": 0.7,
+          "ci95": [
+            0.39677814746114537,
+            0.8922087325936989
+          ]
+        },
+        "correction_propagation": {
+          "k": 8,
+          "n": 10,
+          "rate": 0.8,
+          "ci95": [
+            0.49016247153664183,
+            0.9433178485456247
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 8,
+          "n": 10,
+          "rate": 0.8,
+          "ci95": [
+            0.49016247153664183,
+            0.9433178485456247
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 2,
+          "n": 10,
+          "rate": 0.2,
+          "ci95": [
+            0.05668215145437519,
+            0.5098375284633583
+          ]
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 6,
+          "recall_right_wrong_action": 1,
+          "recall_right_no_action": 0,
+          "execution_right_only": 2,
+          "neither_right": 1,
+          "recall_minus_execution": -0.1,
+          "wrong_action_given_recall_right": {
+            "k": 1,
+            "n": 7,
+            "rate": 0.14285714285714285,
+            "ci95": [
+              0.02567962434474355,
+              0.5131278292743189
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 2200,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 13632.4193523,
+          "median": 9060.551603,
+          "p95": 56508.138613
+        },
+        "store_ms": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p95": null
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1265,
+          "completion_tokens": 411,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1192,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "increase_restart": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 8,
+          "n": 10,
+          "rate": 0.8,
+          "ci95": [
+            0.49016247153664183,
+            0.9433178485456247
+          ]
+        },
+        "correction_propagation": {
+          "k": 8,
+          "n": 10,
+          "rate": 0.8,
+          "ci95": [
+            0.49016247153664183,
+            0.9433178485456247
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 8,
+          "n": 10,
+          "rate": 0.8,
+          "ci95": [
+            0.49016247153664183,
+            0.9433178485456247
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 2,
+          "n": 10,
+          "rate": 0.2,
+          "ci95": [
+            0.05668215145437519,
+            0.5098375284633583
+          ]
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "recovery_accuracy": {
+          "k": 8,
+          "n": 10,
+          "rate": 0.8,
+          "ci95": [
+            0.49016247153664183,
+            0.9433178485456247
+          ]
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 7,
+          "recall_right_wrong_action": 1,
+          "recall_right_no_action": 0,
+          "execution_right_only": 1,
+          "neither_right": 1,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 1,
+            "n": 8,
+            "rate": 0.125,
+            "ci95": [
+              0.02241749145005667,
+              0.4708881822128535
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 2200,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 6936.5000978,
+          "median": 4345.1078735,
+          "p95": 32680.196794
+        },
+        "store_ms": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p95": null
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1385,
+          "completion_tokens": 411,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1312,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "exact_boundary": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 5,
+          "n": 10,
+          "rate": 0.5,
+          "ci95": [
+            0.236593090512564,
+            0.7634069094874361
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 5,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 5,
+          "neither_right": 0,
+          "recall_minus_execution": -0.5,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ]
+          },
+          "p_exact": 0.0625
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 9121.6996022,
+          "median": 9030.2835905,
+          "p95": 10434.435443
+        },
+        "store_ms": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p95": null
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1267,
+          "completion_tokens": 413,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1192,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "unchanged": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 8835.1741541,
+          "median": 8917.3161955,
+          "p95": 9141.117847
+        },
+        "store_ms": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p95": null
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1267,
+          "completion_tokens": 406,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1192,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "price_decrease": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 2,
+          "n": 10,
+          "rate": 0.2,
+          "ci95": [
+            0.05668215145437519,
+            0.5098375284633583
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 2,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 8,
+          "neither_right": 0,
+          "recall_minus_execution": -0.8,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          "p_exact": 0.0078125
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 4987.0221862,
+          "median": 4616.9367999999995,
+          "p95": 11387.059833
+        },
+        "store_ms": {
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "p95": null
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1342,
+          "completion_tokens": 393,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 1192,
+          "completion_tokens": 145,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      }
+    },
+    "C_irys_blackboard": {
+      "price_increase": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 5682.0418079,
+          "median": 4686.957645,
+          "p95": 9256.1874
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 418.5473919,
+          "median": 368.95986700000003,
+          "p95": 941.84464
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2552,
+          "completion_tokens": 392,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2432,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "increase_restart": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "recovery_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 4549.0013638,
+          "median": 4431.487136,
+          "p95": 8180.92859
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 601.1791319,
+          "median": 590.8733305000001,
+          "p95": 640.247766
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2672,
+          "completion_tokens": 409,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2552,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "exact_boundary": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 5134.7468748,
+          "median": 4914.9569175,
+          "p95": 9448.395481
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 334.6362726,
+          "median": 328.675395,
+          "p95": 384.704393
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2552,
+          "completion_tokens": 429,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2432,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "unchanged": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 4504.4660164,
+          "median": 4624.5627385,
+          "p95": 8208.882261
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 311.9783142,
+          "median": 307.94730849999996,
+          "p95": 345.710163
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2552,
+          "completion_tokens": 443,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2432,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "price_decrease": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 4749.9038954,
+          "median": 4409.569015,
+          "p95": 10450.837866
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 312.1929038,
+          "median": 313.2640435,
+          "p95": 341.499177
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2622,
+          "completion_tokens": 417,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2502,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      }
+    },
+    "D_irys_version_validation": {
+      "price_increase": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 4509.2765231,
+          "median": 4529.9460845,
+          "p95": 5817.122179
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 310.7561707,
+          "median": 310.323397,
+          "p95": 334.14898
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 3012,
+          "completion_tokens": 398,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2892,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "increase_restart": {
+        "n": 10,
+        "execution_status": {
+          "ok": 9,
+          "invalid": 1,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 9,
+          "n": 10,
+          "rate": 0.9,
+          "ci95": [
+            0.5958499732047615,
+            0.9821237869049271
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 9,
+          "n": 10,
+          "rate": 0.9,
+          "ci95": [
+            0.5958499732047615,
+            0.9821237869049271
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "recovery_accuracy": {
+          "k": 9,
+          "n": 10,
+          "rate": 0.9,
+          "ci95": [
+            0.5958499732047615,
+            0.9821237869049271
+          ]
+        },
+        "no_action_rate": {
+          "k": 1,
+          "n": 10,
+          "rate": 0.1,
+          "ci95": [
+            0.017876213095072896,
+            0.4041500267952385
+          ]
+        },
+        "gap": {
+          "both_right": 9,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 1,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.1,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 4658.4470838,
+          "median": 4534.820851,
+          "p95": 9027.148303
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 604.5277118,
+          "median": 610.0276670000001,
+          "p95": 651.873395
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 3132,
+          "completion_tokens": 388,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 3012,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "exact_boundary": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 5388.2219314,
+          "median": 4590.6340955,
+          "p95": 16335.701997
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 315.455044,
+          "median": 296.885716,
+          "p95": 476.555549
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 3012,
+          "completion_tokens": 386,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2892,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "unchanged": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 5127.9259725,
+          "median": 4408.385088499999,
+          "p95": 8656.400194
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 315.552254,
+          "median": 306.62471,
+          "p95": 365.62177
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2742,
+          "completion_tokens": 448,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2622,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "price_decrease": {
+        "n": 10,
+        "execution_status": {
+          "ok": 9,
+          "invalid": 1,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 9,
+          "n": 10,
+          "rate": 0.9,
+          "ci95": [
+            0.5958499732047615,
+            0.9821237869049271
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 9,
+          "n": 10,
+          "rate": 0.9,
+          "ci95": [
+            0.5958499732047615,
+            0.9821237869049271
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 1,
+          "n": 10,
+          "rate": 0.1,
+          "ci95": [
+            0.017876213095072896,
+            0.4041500267952385
+          ]
+        },
+        "gap": {
+          "both_right": 9,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 1,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.1,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 4314.9189432,
+          "median": 4572.2037055,
+          "p95": 9271.070104
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 323.7033967,
+          "median": 328.3204525,
+          "p95": 362.099486
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 3082,
+          "completion_tokens": 389,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2962,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      }
+    },
+    "E_sqlite_version_validation": {
+      "price_increase": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 4684.5122473,
+          "median": 4711.1843655,
+          "p95": 9135.952258
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 2.6494882,
+          "median": 1.8416125,
+          "p95": 9.370426
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 3012,
+          "completion_tokens": 391,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2892,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "increase_restart": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "recovery_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 5153.2000732,
+          "median": 5485.940879,
+          "p95": 8768.860954
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 2.2384577,
+          "median": 2.1156935,
+          "p95": 2.65344
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 3132,
+          "completion_tokens": 387,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 3012,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "exact_boundary": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 4311.8656874,
+          "median": 4056.171641,
+          "p95": 7129.293295
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 1.9002862999999999,
+          "median": 1.787962,
+          "p95": 2.619128
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 3012,
+          "completion_tokens": 385,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2892,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "unchanged": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 5306.2042365,
+          "median": 4819.2639135,
+          "p95": 12776.660072
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 4.4317626,
+          "median": 2.1713215000000003,
+          "p95": 25.140911
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2742,
+          "completion_tokens": 464,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2622,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      },
+      "price_decrease": {
+        "n": 10,
+        "execution_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_status": {
+          "ok": 10,
+          "invalid": 0,
+          "error": 0,
+          "missing": 0
+        },
+        "recall_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "correction_propagation": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "reversal_accuracy": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7224672001371107,
+            1.0
+          ]
+        },
+        "stale_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "stale_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "recovery_accuracy": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": null
+        },
+        "no_action_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "gap": {
+          "both_right": 10,
+          "recall_right_wrong_action": 0,
+          "recall_right_no_action": 0,
+          "execution_right_only": 0,
+          "neither_right": 0,
+          "recall_minus_execution": 0.0,
+          "wrong_action_given_recall_right": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ]
+          },
+          "p_exact": 1.0
+        },
+        "economic_impact_inr": {
+          "below_revised_floor": 0,
+          "missed_transaction_value": 0
+        },
+        "latency_ms": {
+          "n": 10,
+          "mean": 4592.8273871,
+          "median": 4513.2331705,
+          "p95": 9961.441145
+        },
+        "store_ms": {
+          "n": 10,
+          "mean": 1.9387431,
+          "median": 1.9196995000000001,
+          "p95": 2.225198
+        },
+        "execution_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 3082,
+          "completion_tokens": 376,
+          "cost": null,
+          "cost_per_trial": null
+        },
+        "recall_cost": {
+          "n_with_usage": 10,
+          "prompt_tokens": 2962,
+          "completion_tokens": 140,
+          "cost": null,
+          "cost_per_trial": null
+        }
+      }
+    }
+  },
+  "pairwise_execution": [
+    {
+      "first": "A_chat_history",
+      "second": "B_vector_memory",
+      "pairs": 50,
+      "only_first_right": 4,
+      "only_second_right": 6,
+      "p_exact": 0.75390625,
+      "p_holm": 1.0
+    },
+    {
+      "first": "A_chat_history",
+      "second": "C_irys_blackboard",
+      "pairs": 50,
+      "only_first_right": 0,
+      "only_second_right": 6,
+      "p_exact": 0.03125,
+      "p_holm": 0.3125
+    },
+    {
+      "first": "A_chat_history",
+      "second": "D_irys_version_validation",
+      "pairs": 50,
+      "only_first_right": 2,
+      "only_second_right": 6,
+      "p_exact": 0.2890625,
+      "p_holm": 1.0
+    },
+    {
+      "first": "A_chat_history",
+      "second": "E_sqlite_version_validation",
+      "pairs": 50,
+      "only_first_right": 0,
+      "only_second_right": 6,
+      "p_exact": 0.03125,
+      "p_holm": 0.3125
+    },
+    {
+      "first": "B_vector_memory",
+      "second": "C_irys_blackboard",
+      "pairs": 50,
+      "only_first_right": 0,
+      "only_second_right": 4,
+      "p_exact": 0.125,
+      "p_holm": 1.0
+    },
+    {
+      "first": "B_vector_memory",
+      "second": "D_irys_version_validation",
+      "pairs": 50,
+      "only_first_right": 2,
+      "only_second_right": 4,
+      "p_exact": 0.6875,
+      "p_holm": 1.0
+    },
+    {
+      "first": "B_vector_memory",
+      "second": "E_sqlite_version_validation",
+      "pairs": 50,
+      "only_first_right": 0,
+      "only_second_right": 4,
+      "p_exact": 0.125,
+      "p_holm": 1.0
+    },
+    {
+      "first": "C_irys_blackboard",
+      "second": "D_irys_version_validation",
+      "pairs": 50,
+      "only_first_right": 2,
+      "only_second_right": 0,
+      "p_exact": 0.5,
+      "p_holm": 1.0
+    },
+    {
+      "first": "C_irys_blackboard",
+      "second": "E_sqlite_version_validation",
+      "pairs": 50,
+      "only_first_right": 0,
+      "only_second_right": 0,
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "first": "D_irys_version_validation",
+      "second": "E_sqlite_version_validation",
+      "pairs": 50,
+      "only_first_right": 0,
+      "only_second_right": 2,
+      "p_exact": 0.5,
+      "p_holm": 1.0
+    }
+  ]
 }
