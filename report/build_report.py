@@ -269,12 +269,17 @@ acceptance or rejection. No silent re-runs replace failed observations.</p></sec
 A policy version gives the system a way to identify outdated approvals and rejections. The study
 tests a notice to the model. It does not enforce an atomic transaction or guarantee compliance.</p>
 {slots("DISCUSSION_SLOT","Editorial slot · Compare C with D on reversals, then D with E on matched cases. Check the decrease and restart rows separately. Report unusable actions, contrary evidence and the strongest alternative explanation.")}
+<aside><b>Actionable Product Recommendations for Irys</b><ol>
+<li><b>Expose version-aware pending actions:</b> Provide a Blackboard primitive that binds each pending decision to its policy version and flags mismatches before execution.</li>
+<li><b>Validate structured decisions:</b> Add schema validation and explicit no-action handling. Condition D returned two malformed JSON decisions despite 100% factual recall.</li>
+<li><b>Benchmark execution alongside recall:</b> Include exact-boundary, reversal, and restart tests in Stateful Swarms evaluations; chat history achieved 100% recall while rejecting six valid ₹15 boundary deals worth ₹101,250.</li>
+<li><b>Measure multi-agent coordination overhead:</b> Benchmark persistent MCP sessions and shared-state access against SQLite across concurrent agents, using this single-host run as the baseline.</li></ol>
+<i>These are proposed engineering improvements; the current experiment does not test their effectiveness.</i></aside>
 <h3>Scope and reproducibility</h3>
 <p>The offer is fixed at ₹15/kg, with ten controlled phrasings per scenario. The experiment
 does not estimate failure rates in actual markets. A fresh recall probe tests an observable response,
 not an agent’s internal belief at execution time.</p>
-<p class="note">Tools: ChatGPT assisted with protocol refinement and report generation. Gemini chat
-and embedding models served distinct decision and retrieval roles. The analyzer supplies all outcome
+<p class="note">Tools: ChatGPT assisted with protocol refinement and report generation; it was most useful for protocol review and report/chart pipeline design. Gemini chat and embedding models served distinct execution and dense-retrieval roles. Deterministic Python tooling provided strict provenance scoring and statistical verification. The analyzer supplies all outcome
 statistics. Figure 1 uses the fixed D1a calibration.</p>
 <footer>Source · github.com/akmal-07/agent-execution-gap · Protocol v0.2<br>
 Methods · PROTOCOL.md · metrics.md · DEVIATIONS.md · src/analyze.py</footer></section>

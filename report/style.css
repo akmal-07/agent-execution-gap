@@ -37,3 +37,6 @@ footer { margin-top:3.5mm; border-top:1px solid #cbd5e1; padding-top:3mm; overfl
 .appendix td { padding:1.35mm 1mm; }
 
 figcaption { break-before:avoid; }
+
+aside ol { margin:2mm 0; padding-left:5mm; }
+aside li { margin:1.2mm 0; }
