@@ -11,7 +11,7 @@ The default output is report/the_15_deal_report.pdf plus self-contained HTML and
 
 Mock reads the pinned schedule and reuses the repository analyzer in memory with synthetic responses. It never launches the harness, a server, the network or a model. Only Figure 1 reports measured calibration. Check the running label on every page. The mock uses a fixed preview date. Real input defaults to the summary file modification time in UTC. For reproducible output set SOURCE_DATE_EPOCH to the same Unix timestamp and use identical dependencies, fonts and OS. The timestamp describes report generation metadata, not a measured trial time.
 
-Before publication, create report/findings_summary.txt and report/discussion_slot.txt with short plain-text paragraphs. The builder escapes both and retains the HTML comment markers. Check the run commit, schedule hash, warnings, missing rows, served models and editorial text before submitting. No automatic winner is selected. Figures 2–3 use analyzer metrics including nulls. Figure 4 is conceptual and does not claim a hard commit gate.
+report/findings_summary.txt and report/discussion_slot.txt are the existing finalized editorial inputs containing the scored findings and discussion. The builder escapes both and retains the HTML comment markers. Check the run commit, schedule hash, warnings, missing rows, served models and editorial text before submitting. No automatic winner is selected. Figures 2–3 use analyzer metrics including nulls. Figure 4 is conceptual and does not claim a hard commit gate.
 
     pdfinfo report/the_15_deal_report.pdf
     pdftoppm -scale-to 1500 -png report/the_15_deal_report.pdf report/review
