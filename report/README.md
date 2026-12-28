@@ -5,9 +5,9 @@ Run from the repository root on Linux with Python 3.11+, Pango, HarfBuzz and Dej
     python3 -m pip install -r report/requirements.txt
     python3 -B -m pytest -q -p no:cacheprovider report/tests
     python3 -B report/build_report.py --mock
-    python3 -B report/build_report.py results/scored/report/summary.json
+    SOURCE_DATE_EPOCH=1798111740 python3 -B report/build_report.py demo/public/benchmark-summary.json
 
-The default output is report/the_15_deal_report.pdf plus self-contained HTML and four SVGs. Change the input path to the analyzer output. Use --html-only without a PDF backend, or --out-dir report/preview to separate previews. Use a fresh directory to avoid confusing older output after a failure. A failed PDF build never replaces a prior PDF. The PDF size limit is 5,000,000 bytes.
+The default output is report/the_15_deal_report.pdf plus self-contained HTML and four SVGs. The committed scored summary is demo/public/benchmark-summary.json (SCORED, 250 trials); a fresh clone needs no results/ directory. Use --html-only without a PDF backend, or --out-dir report/preview to separate previews. Use a fresh directory to avoid confusing older output after a failure. A failed PDF build never replaces a prior PDF. The PDF size limit is 5,000,000 bytes.
 
 Mock reads the pinned schedule and reuses the repository analyzer in memory with synthetic responses. It never launches the harness, a server, the network or a model. Only Figure 1 reports measured calibration. Check the running label on every page. The mock uses a fixed preview date. Real input defaults to the summary file modification time in UTC. For reproducible output set SOURCE_DATE_EPOCH to the same Unix timestamp and use identical dependencies, fonts and OS. The timestamp describes report generation metadata, not a measured trial time.
 

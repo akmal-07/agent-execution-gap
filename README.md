@@ -55,11 +55,11 @@ DEVIATIONS.md            # Documented deviations from preregistration
 ## Reproduce
 
 ```bash
-# Run the 158 Python tests
+python3 -m pip install -r report/requirements.txt
 python3 -m pytest tests/ report/tests/ -q
 
-# Rebuild the report PDF from the scored summary
-python3 report/build_report.py results/scored/report/summary.json
+SOURCE_DATE_EPOCH=1798111740 \
+python3 report/build_report.py demo/public/benchmark-summary.json
 
 # Run the Challenge 02 simulator locally
 cd demo && npm install && npm run dev
