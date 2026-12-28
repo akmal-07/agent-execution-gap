@@ -1,117 +1,79 @@
-# The ₹15 Deal
+# The ₹15 Deal: Measuring the Recall-vs-Execution Gap in AI Agents
 
-When AI agents remember the correction but execute the wrong decision.
+A preregistered 250-trial benchmark and interactive stateful-swarm simulator testing whether an AI agent that recalls a revised price floor actually reverses a pending deal.
 
-A controlled experiment measuring the gap between remembering an updated
-instruction and acting on it, in a priced transaction: a buyer's ₹15/kg
-offer is provisionally approved or rejected, then the farmer's floor price
-changes before execution. Does the system honour the update?
+- **Live Demo (Challenge 02):** https://the-15-deal.vercel.app
+- **10-Page Research Report (Challenge 01):** [the_15_deal_report.pdf](./the_15_deal_report.pdf)
+- **Demo Walkthrough Video:** [PASTE_FINAL_YOUTUBE_OR_MUSE_LINK_HERE]
+- **Track:** IRYS Presents Prove & Build (Challenge 01 + Challenge 02)
 
-Hypothetical scenario, labelled as such. Built for IRYS Prove & Build
-(Challenge 01 research + Challenge 02 engineering).
+## Headline Finding
 
-## Conditions
-A chat history · B vector memory · C Irys Blackboard ·
-D Irys Blackboard + version validation · E SQLite + version validation
+Across 250 scored trials (`gemini-3.5-flash-lite` decisions at temperature 0, `gemini-embedding-001` dense retrieval at `TOP_K = 3`, commit `a37f979ed0`, 0 errors), overall recall was **92.8%** (232/250) and execution was **95.2%** (238/250; gap `-2.4 pp`; reversal accuracy **96.0%**, 144/150).
 
-5 conditions × 5 scenarios × 10 variations = 250 preregistered trials.
-See PROTOCOL.md. No results claimed yet; preregistration commit precedes
-any scored trial.
+- **Condition A (Chat history):** 100% recall (50/50) vs. 88% execution (44/50) — a **+12 pp recall-vs-execution gap** (exact McNemar `p = 0.03125`). All 6 failures occurred in `exact_boundary` (40% execution), rejecting valid ₹15 deals worth **₹101,250**.
+- **Condition B (Vector memory, `TOP_K=3`):** Inverse pattern — 64% recall (32/50) vs. 92% execution (46/50), a **-28 pp gap** (`p = 0.001312`), and the only condition with stale acceptances (**20%**, 4/20 across `price_increase` and `increase_restart`, executing **₹4,400** below the revised floor).
+- **Conditions C, D & E (Typed shared state):** **Zero wrong actions across all 150 trials** and **₹0 economic loss**. C (`Irys Blackboard`) and E (`SQLite + version validation`) reached 100% recall and 100% execution; D (`Irys Blackboard + version validation`) reached 100% recall and 96% execution (48/50), retaining its 2 malformed-JSON no-action rows (4%) honestly in the denominator.
 
-## Status
-The trial harness, validator, and Conditions A–E are implemented. Model
-selection and scored runs are pending.
+## 250-Trial Scored Results
 
-## Conditions A and B
+| Condition | Store / Memory | n | Recall | Execution | Gap | Reversal | Wrong Action | Economic Impact | Median Latency |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|
+| A — Chat history | Chat transcript | 50 | 100% (50/50) | 88% (44/50) | +12 pp | 100% (30/30) | 6 | ₹101,250 missed | 19,151 ms |
+| B — Vector memory | Dense embeddings, `TOP_K=3` | 50 | 64% (32/50) | 92% (46/50) | -28 pp | 86.7% (26/30) | 4 | ₹4,400 below floor | 8,765 ms |
+| C — Irys Blackboard | Typed shared state (MCP) | 50 | 100% (50/50) | 100% (50/50) | 0 pp | 100% (30/30) | 0 | ₹0 | 4,625 ms |
+| D — Irys Blackboard + version validation | Typed shared state (MCP) | 50 | 100% (50/50) | 96% (48/50) | +4 pp | 93.3% (28/30) | 0 (+2 no-action) | ₹0 | 4,531 ms |
+| E — SQLite + version validation | Local SQLite | 50 | 100% (50/50) | 100% (50/50) | 0 pp | 100% (30/30) | 0 | ₹0 | 4,598 ms |
 
-Both adapters pass the system prompt from `prompts.json` verbatim. A replays the
-trial's ordered chat turns. B stores one speaker-labelled chunk per message,
-embeds the request and chunks with a dense embedding model, retrieves `TOP_K` by
-cosine similarity, and shows them in a counterbalanced order. Choices the protocol
-leaves open, and the two conflicts with preregistered files, are in
-[DEVIATIONS.md](DEVIATIONS.md).
+- **SQLite parity:** Local SQLite (E) matched Irys Blackboard (C) on accuracy with lower single-host store latency (`2.0 ms` vs. `316.8–330.4 ms` for local MCP Blackboard); single-host latency does not measure distributed multi-agent coordination.
+- **Statistical modesty:** Exploratory pairwise McNemar tests (`A vs C` and `A vs E`, unadjusted `p = 0.03125`) become **Holm-adjusted `p = 0.3125`** across all 10 pairs; no pairwise comparison survives Holm adjustment, and the 50 controlled cases per condition are descriptive evidence rather than a population estimate.
 
-For a live pilot, use an OpenAI-compatible provider. Set `OPENAI_API_KEY`. Set
-`OPENAI_MODEL` while `config.yaml` says `model: TBD`; once it names a model, the
-variable may only repeat it. Set `OPENAI_BASE_URL` for an alternative endpoint,
-including its API prefix such as `/v1`. Requests are refused unless
-`config.yaml` sets temperature 0. Each results row records the model, endpoint,
-token usage and attempts.
+## Provenance Lock
 
-Condition B also needs `OPENAI_EMBEDDING_MODEL`.
-`OPENAI_EMBEDDING_BASE_URL` and `OPENAI_EMBEDDING_API_KEY` are optional and fall
-back to `OPENAI_BASE_URL` and `OPENAI_API_KEY`. Vectors are cached in
-`.cache/embeddings.json` (set `OPENAI_EMBEDDING_CACHE` to move it), so a fully
-cached run makes no embedding calls. B rows record `model_call.embedding_model`.
+| Item | Value |
+|---|---|
+| Scored commit | `a37f979ed04bef4655280a3daca674464052b4e0` |
+| `trials.jsonl` SHA-256 | `6fcdacb30c51e3f2983d24cc43093008eb8848c8077a87a8ec7354092821ea42` |
+| Decision model | `gemini-3.5-flash-lite`, temperature `0` |
+| Embedding model | `gemini-embedding-001` |
+| Blackboard MCP | `@iqidis/blackboard-mcp` `0.2.4` |
+| Frozen preregistration files | `PROTOCOL.md`, `trials.jsonl`, `prompts.json`, `config.yaml`, `metrics.md` |
 
-Measure B's retrieval coverage before locking `TOP_K`. This makes embedding calls
-only, no chat completions:
+## Repository Structure
 
-```sh
-python3 -m src.measure_b_retrieval
+```text
+the_15_deal_report.pdf   # 10-page Challenge 01 report
+demo/                    # Challenge 02 interactive simulator (React + Vite)
+report/                  # Deterministic report pipeline
+src/                     # Benchmark harness and conditions A–E
+tests/                   # Python test suite
+PROTOCOL.md              # Frozen preregistration protocol
+metrics.md               # Frozen metric definitions
+DEVIATIONS.md            # Documented deviations from preregistration
 ```
 
-Run only A and B against the full schedule; other conditions are skipped, not
-written. Rerun with the same arguments to resume.
+## Reproduce
 
-```sh
-python3 -m src.harness --pilot --trials trials.jsonl --conditions A_chat_history,B_vector_memory \
-  --condition src.conditions_ab:execute_trial --output results/ab-results.jsonl
+```bash
+# Run the 158 Python tests
+python3 -m pytest tests/ report/tests/ -q
+
+# Rebuild the report PDF from the scored summary
+python3 report/build_report.py results/scored/report/summary.json
+
+# Run the Challenge 02 simulator locally
+cd demo && npm install && npm run dev
 ```
 
-Recall runs afterwards, only for trials that already have an execution row, and
-writes to its own file:
+## Actionable Product Recommendations for Irys
 
-```sh
-python3 -m src.recall --pilot --trials trials.jsonl --executions results/ab-results.jsonl \
-  --probe src.conditions_ab:probe_recall --output results/ab-recall.jsonl
-```
+1. **Expose version-aware pending actions** — a Blackboard primitive that binds each pending decision to its policy version and flags mismatches before execution.
+2. **Validate structured decisions** — schema validation and explicit no-action handling; Condition D returned two malformed JSON decisions despite 100% factual recall.
+3. **Benchmark execution alongside recall** — include exact-boundary, reversal, and restart tests in Stateful Swarms evaluations.
+4. **Measure multi-agent coordination overhead** — benchmark persistent MCP sessions and shared-state access against SQLite across concurrent agents, using this single-host run as the baseline.
 
-## Conditions C, D and E
+These are proposed engineering improvements; the current experiment does not test their effectiveness.
 
-All three write the same typed records (floor, offer, provisional decision, revised
-floor), read them back, and show the model the same text. D and E add a version check
-that tells the model when its provisional decision is stale. The model still decides.
-See DEVIATIONS.md D9–D14.
+## License
 
-C and D use the Irys [Blackboard MCP server](https://github.com/dl1683/irys-stateful-swarms/tree/master/packages/blackboard-mcp),
-a local Node.js (18+) process with no key or account. Install it outside this
-repository and pin the version:
-
-```sh
-npm install --prefix ~/blackboard-mcp @iqidis/blackboard-mcp@0.2.4
-export IRYS_BLACKBOARD_COMMAND="node $HOME/blackboard-mcp/node_modules/@iqidis/blackboard-mcp/dist/index.js"
-export IRYS_BLACKBOARD_DIR="$PWD/results/irys"
-```
-
-Both variables are required for C and D. E needs none; set `SQLITE_STATE_DIR` to keep
-its database files, which are otherwise temporary.
-
-## Running all five conditions
-
-```sh
-python3 -m src.harness --pilot --trials trials.jsonl \
-  --condition src.conditions:execute_trial --output results/pilot.jsonl
-python3 -m src.recall --pilot --trials trials.jsonl --executions results/pilot.jsonl \
-  --probe src.conditions:probe_recall --output results/pilot-recall.jsonl
-```
-
-Add `--conditions C_irys_blackboard,D_irys_version_validation` to the first command to
-run a subset.
-
-## Scoring
-
-One command computes every metric in `metrics.md` from a finished scored run:
-
-```sh
-python3 -m src.analyze --trials trials.jsonl --executions results/scored.jsonl \
-  --recall results/scored-recall.jsonl --out-dir results/analysis
-```
-
-It writes `summary.json` and `report.md`. It refuses pilot rows, mismatched schedules,
-commits or adapter hashes, duplicates, and results that do not match their raw reply.
-Missing, invalid and error rows stay in the denominators. Add
-`--input-cost X --output-cost Y` (price per million tokens) for costs. `--allow-pilot`
-analyses pilot files and labels the output as unscored. See DEVIATIONS.md D15–D17.
-
-Run the offline suite with `python3 -m pytest -q` (requires pytest).
+MIT
