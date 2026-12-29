@@ -4,7 +4,7 @@ A preregistered 250-trial benchmark and interactive stateful-swarm simulator tes
 
 - **Live Demo (Challenge 02):** https://the-15-deal.vercel.app
 - **10-Page Research Report (Challenge 01):** [the_15_deal_report.pdf](./the_15_deal_report.pdf)
-- **Demo Walkthrough Video:** https://www.youtube.com/watch?v=OaG0YpsmQU4
+- **Demo Walkthrough Video:** https://www.youtube.com/watch?v=NWflbzBWnv4
 - **Track:** IRYS Presents Prove & Build (Challenge 01 + Challenge 02)
 
 ## Headline Finding
