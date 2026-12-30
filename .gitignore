@@ -6,3 +6,5 @@ results/
 *.egg-info/
 .cache/
 .blackboard/
+.dealguard/
+build/
