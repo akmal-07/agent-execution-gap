@@ -8,3 +8,7 @@ results/
 .blackboard/
 .dealguard/
 build/
+# Private follow-up evidence; review before intentionally publishing sanitized exports.
+evidence/local/
+evidence/phase2_sensitivity*.json*
+the_15_deal_report_v2.pdf
