@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {snapshot,cases} from '../src/engine.js'
+import {readFileSync} from 'node:fs'
+import {snapshot,cases,benchmarkKey} from '../src/engine.js'
 
 for(const [i,scenario] of cases.entries()){
   test(scenario.id,()=>{
@@ -23,4 +24,18 @@ test('every custom integer price combination',()=>{
     assert.equal(s.checked,offer>=next?'APPROVE':'REJECT')
     assert.equal(s.version,old===next?1:2)
   }
+})
+
+test('all presets resolve to the committed measured cases',()=>{
+  const data=JSON.parse(readFileSync(new URL('../public/benchmark-summary.json',import.meta.url),'utf8'))
+  const keys=cases.map(c=>benchmarkKey(c.id))
+  assert.deepEqual([...keys].sort(),Object.keys(data.by_scenario).sort())
+  const groups=data.by_condition_scenario
+  assert.equal(Object.keys(groups).length,5)
+  for(const row of Object.values(groups)){
+    for(const key of keys) assert.equal(row[key].correction_propagation.n,10)
+  }
+  const key=benchmarkKey('price_boundary')
+  assert.deepEqual(Object.keys(groups).sort().map(id=>groups[id][key].correction_propagation.k),[4,10,10,10,10])
+  assert.equal(data.by_condition.D_irys_version_validation.no_action_rate.k,2)
 })
