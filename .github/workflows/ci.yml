@@ -1,0 +1,70 @@
+name: DealGuard and benchmark
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify schedule and submitted research
+        run: |
+          echo '6fcdacb30c51e3f2983d24cc43093008eb8848c8077a87a8ec7354092821ea42  trials.jsonl' | sha256sum -c -
+          git diff --exit-code 27f8aa0077cbecd8acd651261855802c47d58d48 HEAD -- PROTOCOL.md trials.jsonl prompts.json config.yaml metrics.md src/ report/ the_15_deal_report.pdf demo/public/benchmark-summary.json
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
+      - run: python -m pip install -r report/requirements.txt
+      - run: python -m pytest tests/ report/tests/ -q
+  dealguard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install . pytest==8.3.5
+      - run: python -m pytest tests_dealguard/ -q
+      - run: python examples/tomato_sale.py && python examples/purchase_approval.py
+  irys-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install .
+      - run: npm install --prefix .dealguard @iqidis/blackboard-mcp@0.2.4
+      - name: Check installed CLI and local server restarts without model credentials
+        run: env -u GEMINI_API_KEY -u OPENAI_API_KEY python tests_dealguard/smoke_irys.py
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm test
+      - run: npm run build

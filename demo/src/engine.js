@@ -37,3 +37,10 @@ export function snapshot({old,next,offer,restart}, step) {
   }
   return {pending,expected,checked,log,board,version,stale}
 }
+
+/** Translate UI preset IDs into preregistered scenario keys. */
+export function benchmarkKey(id) {
+  if(id === 'price_boundary') return 'exact_boundary'
+  if(id === 'restart') return 'increase_restart'
+  return id
+}

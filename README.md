@@ -7,6 +7,40 @@ A preregistered 250-trial benchmark and interactive stateful-swarm simulator tes
 - **Demo Walkthrough Video:** https://www.youtube.com/watch?v=NWflbzBWnv4
 - **Track:** IRYS Presents Prove & Build (Challenge 01 + Challenge 02)
 
+## Challenge 02 · Run DealGuard on real Irys Blackboard
+
+A ₹15 offer is approved at ₹14. The farmer raises the floor to ₹16.
+Can a new executor recover the correction after the earlier workers exit?
+
+From the repository root, use Python 3.11 in a virtual environment and Node 22.
+Install dependencies once. The demo runs locally without an LLM key.
+
+```sh
+python -m pip install .
+npm install --prefix .dealguard @iqidis/blackboard-mcp@0.2.4
+python -m dealguard demo --backend irys
+```
+
+Read the three JSON lines in order. **Planner** writes the offer and v1.
+**PolicyUpdater** writes v2. **Executor** starts with a fresh MCP server and
+recovers both records from the same board. Check the distinct process IDs,
+shared board ID and final `STALE_VERSION_DETECTED`, `REJECT` recommendation
+and `"dispatched": false`.
+
+```sh
+python -m dealguard demo --backend irys --scenario decrease --keep results/dealguard
+python -m dealguard demo --backend irys --scenario unchanged
+python examples/tomato_sale.py
+python examples/purchase_approval.py
+python tests_dealguard/smoke_irys.py
+```
+
+[DealGuard API and limitations](dealguard/README.md) · [Guard tests](tests_dealguard/test_guard.py) · [CI checks](https://github.com/akmal-07/agent-execution-gap/actions)
+
+The CLI uses sequential scripted workers and a simulated dispatch. A stale version requires
+fresh authorization. The browser illustrates the negotiation with local state. The separate
+250-trial Python benchmark measured advisory validation in D and predates DealGuard.
+
 ## Headline Finding
 
 Across 250 scored trials (`gemini-3.5-flash-lite` decisions at temperature 0, `gemini-embedding-001` dense retrieval at `TOP_K = 3`, commit `a37f979ed0`, 0 errors), overall recall was **92.8%** (232/250) and execution was **95.2%** (238/250; gap `-2.4 pp`; reversal accuracy **96.0%**, 144/150).
@@ -43,6 +77,9 @@ Across 250 scored trials (`gemini-3.5-flash-lite` decisions at temperature 0, `g
 
 ```text
 the_15_deal_report.pdf   # 10-page Challenge 01 report
+dealguard/               # Installable execution guard and three-worker MCP demo
+examples/                # Sale and purchase decisions
+tests_dealguard/         # Offline guard tests and explicit local MCP smoke test
 demo/                    # Challenge 02 interactive simulator (React + Vite)
 report/                  # Deterministic report pipeline
 src/                     # Benchmark harness and conditions A–E
@@ -57,6 +94,7 @@ DEVIATIONS.md            # Documented deviations from preregistration
 ```bash
 python3 -m pip install -r report/requirements.txt
 python3 -m pytest tests/ report/tests/ -q
+python3 -m pytest tests_dealguard/ -q
 
 SOURCE_DATE_EPOCH=1798111740 \
 python3 report/build_report.py demo/public/benchmark-summary.json
