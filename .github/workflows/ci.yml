@@ -17,7 +17,7 @@ jobs:
       - name: Verify schedule and submitted research
         run: |
           echo '6fcdacb30c51e3f2983d24cc43093008eb8848c8077a87a8ec7354092821ea42  trials.jsonl' | sha256sum -c -
-          git diff --exit-code 27f8aa0077cbecd8acd651261855802c47d58d48 HEAD -- PROTOCOL.md trials.jsonl prompts.json config.yaml metrics.md src/ report/ the_15_deal_report.pdf demo/public/benchmark-summary.json
+          git diff --exit-code 27f8aa0077cbecd8acd651261855802c47d58d48 HEAD -- PROTOCOL.md trials.jsonl prompts.json config.yaml metrics.md src/ tests/ report/ the_15_deal_report.pdf demo/public/benchmark-summary.json ':(exclude)report/build_report_v2.py'
   benchmark:
     runs-on: ubuntu-latest
     steps:
@@ -68,3 +68,25 @@ jobs:
       - run: npm install
       - run: npm test
       - run: npm run build
+
+  phase2-addendum:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ''
+      OPENAI_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core
+      - run: python -m pip install . -r report/requirements.txt
+      - name: Check the follow-up, raw rescore and PDF append offline
+        run: python -m pytest phase2/tests/ -q
+      - name: Build a no-evidence preview without touching Phase 1
+        run: python -m report.build_report_v2 --output results/preview/the_15_deal_report_v2.pdf
+      - name: Verify all existing Phase 1 files are unchanged
+        run: git diff --exit-code d335bb05ba45c8b50886b73cf07d97cb6d0ecab3 HEAD -- PROTOCOL.md trials.jsonl prompts.json config.yaml metrics.md src/ tests/ report/ the_15_deal_report.pdf demo/public/benchmark-summary.json ':(exclude)report/build_report_v2.py'
