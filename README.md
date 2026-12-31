@@ -4,7 +4,8 @@ A preregistered 250-trial benchmark and interactive stateful-swarm simulator tes
 
 - **Live Demo (Challenge 02):** https://the-15-deal.vercel.app
 - **10-Page Research Report (Challenge 01):** [the_15_deal_report.pdf](./the_15_deal_report.pdf)
-- **Demo Walkthrough Video:** https://www.youtube.com/watch?v=NWflbzBWnv4
+- **Challenge 01 Research Walkthrough (2:49):** https://www.youtube.com/watch?v=NWflbzBWnv4
+- **Challenge 02 DealGuard Engineering Walkthrough (2:32):** https://www.youtube.com/watch?v=56KyLZomQEQ
 - **Track:** IRYS Presents Prove & Build (Challenge 01 + Challenge 02)
 
 ## Challenge 02 · Run DealGuard on real Irys Blackboard
