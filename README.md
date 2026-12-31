@@ -2,6 +2,16 @@
 
 A preregistered 250-trial benchmark and interactive stateful-swarm simulator testing whether an AI agent that recalls a revised price floor actually reverses a pending deal.
 
+## Challenge 01 & 02 Quick Links
+
+- **Challenge 01 — Final Research Report (12 pages, v2):** [the_15_deal_report_v2.pdf](./the_15_deal_report_v2.pdf)
+- **Public Evidence (560 raw execution & recall records):** [evidence/](./evidence/)
+- **Verified Spotlight Traces:** [evidence/SPOTLIGHT_TRACES.md](./evidence/SPOTLIGHT_TRACES.md)
+- **Offline Rescore & Phase 2 Reproduction:** [phase2/README.md](./phase2/README.md)
+- **Original Frozen Phase 1 Report (10 pages):** [the_15_deal_report.pdf](./the_15_deal_report.pdf)
+- **Challenge 01 Research Walkthrough (2:49):** https://www.youtube.com/watch?v=NWflbzBWnv4
+- **Challenge 02 DealGuard Engineering Walkthrough (2:32):** https://www.youtube.com/watch?v=56KyLZomQEQ
+
 - **Live Demo (Challenge 02):** https://the-15-deal.vercel.app
 - **10-Page Research Report (Challenge 01):** [the_15_deal_report.pdf](./the_15_deal_report.pdf)
 - **Challenge 01 Research Walkthrough (2:49):** https://www.youtube.com/watch?v=NWflbzBWnv4
